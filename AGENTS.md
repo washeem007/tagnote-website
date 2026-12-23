@@ -36,6 +36,7 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - Owners can pause a tag, mute alerts, block a person and report misuse.
 - Alerts are deleted after 90 days. Owners can delete their account in the app.
 - Data is stored on a server in Singapore.
+- For people who scan, the app keeps technical data such as the IP address and sets a cookie, to stop spam.
 - The designer preview is live on this site. Ordering is not open yet: "Order now" must say so honestly.
 - The QR in the preview is a sample. Never put a web address in it.
 
