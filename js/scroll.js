@@ -42,6 +42,9 @@
   const scene = story.querySelector(".scene");
   const ts = [...story.querySelectorAll(".t")];
   const yours = $("yours");
+  const skip = $("skip");
+  const cuts = [...skip.querySelectorAll("s")];
+  const slide = $("slide");
   const prog = (e) => {
     const r = e.getBoundingClientRect();
     return clamp((56 - r.top) / (r.height - innerHeight + 56));
@@ -61,6 +64,20 @@
     const sp = clamp((innerHeight * 0.82 - r.top) / (innerHeight * 0.45 + r.height * 0.6));
     words.forEach((w, i) => {
       w.style.opacity = mix(0.16, 1, clamp(sp * words.length * 1.1 - i));
+    });
+
+    const k = skip.getBoundingClientRect();
+    const cut = clamp((innerHeight * 0.8 - k.top) / (innerHeight * 0.45));
+    cuts.forEach((x, i) => x.style.setProperty("--cut", clamp(cut * cuts.length - i)));
+
+    // The two rows of reasons slide past each other as you scroll.
+    const b = slide.getBoundingClientRect();
+    const across = clamp((innerHeight - b.top) / (innerHeight + b.height));
+    [...slide.children].forEach((row, i) => {
+      const spare = row.offsetWidth - innerWidth;
+      const travel = Math.max(spare + 40, innerWidth * 0.16);
+      const start = spare > 0 ? 20 : (innerWidth - row.offsetWidth + travel) / 2;
+      row.style.transform = `translateX(${start - travel * (i ? 1 - across : across)}px)`;
     });
 
     const s = Math.min(3, 1 + Math.floor(prog(story) * 3));

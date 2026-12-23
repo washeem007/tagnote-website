@@ -15,7 +15,7 @@ The public marketing website, planned for `https://tagnote.lk`. It explains TagN
 They are separate Git repos connected **only by links**. Never edit `TagNote-System` from here.
 
 ## The design to follow
-`design/prototype.html` is the look, wording and movement to build. Open it in a browser and scroll it before you change anything. Do not edit it.
+`design/prototype.html` is the original look and movement. The live files are newer, so where they differ, follow the live files. Open it in a browser and scroll it before you change anything. Do not edit it.
 
 ## The card designer
 Visitors design a card here with a live preview. It runs only in their browser. "Order now" will later open the app with the chosen design in the link. The app checks the design again, makes the real QR and saves the order. This website never saves orders and never makes a real QR.
@@ -32,6 +32,10 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - `/signup`: get a tag, or sign in (same page for both)
 
 ## Facts you can use
+- **Nobody needs an app, on either side. This is the main selling point.** The scanner uses the phone camera and a web page. The owner gets an SMS and uses a web page.
+- Ready reasons: Blocking access, Lights left on, Window or door open, Possible damage, Being towed or clamped, Urgent - child or pet inside, Other. Replies: Coming in 2 mins, Coming in 10 mins, I can't come right now, Thanks, noted.
+- Written notes (up to 200 characters) are off unless the owner turns them on.
+- TagNote has no photos, voice notes or location sharing. Never mention them as features.
 - Owners sign in with a phone number and an SMS code. No password.
 - Owners can pause a tag, mute alerts, block a person and report misuse.
 - Alerts are deleted after 90 days. Owners can delete their account in the app.

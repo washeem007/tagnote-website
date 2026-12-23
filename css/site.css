@@ -119,6 +119,46 @@ nav a.btn{min-height:36px;padding:0 16px;font-size:15px;color:#fff}
   .motion .scene .b{transform:translateX(120vw)}
 }
 
+/* No app */
+.noapp{background:var(--green);color:#fff;padding:clamp(90px,16vh,170px) 0}
+.noapp .wrap{display:grid;gap:clamp(44px,7vh,80px) 56px}
+.noapp h2{font-size:clamp(46px,8.4vw,104px);line-height:.98}
+.skip{align-self:end}
+.skip p{color:#CFE3DA;font-size:19px;margin-bottom:12px}
+.skip ul{list-style:none;margin:0;padding:0;font-size:clamp(24px,2.7vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.5}
+.skip s{text-decoration:none;background:linear-gradient(#fff,#fff) 0 56%/calc(var(--cut,1)*100%) 3px no-repeat;opacity:calc(1 - var(--cut,1)*.35)}
+.pair{display:grid;gap:30px 56px;border-top:1px solid #FFFFFF4D;padding-top:32px}
+.pair h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.025em;line-height:1.15;margin-bottom:8px}
+.pair p{color:#DCEBE4;font-size:19px}
+@media(min-width:760px){.noapp .wrap{grid-template-columns:7fr 5fr}.pair{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+
+/* One-tap reasons */
+.taps{padding:clamp(90px,15vh,160px) 0;overflow-x:clip}
+.taps .wrap>p{color:var(--soft);font-size:19px;margin-top:16px;max-width:32em}
+.slide{margin-top:clamp(36px,6vh,64px);display:grid;gap:14px}
+.slide ul{list-style:none;margin:0;padding:0 20px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.slide li{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:22px;padding:.5em .8em;font-size:clamp(21px,4vw,50px);font-weight:600;letter-spacing:-.03em}
+.slide .red{background:#B42318;border-color:#B42318;color:#fff}
+.motion .slide ul{flex-wrap:nowrap;width:max-content;padding:0}
+
+/* Two screens */
+.sides{background:#ECE7DD;padding:clamp(80px,13vh,140px) 0;overflow-x:clip}
+.sides .wrap{display:grid;gap:44px 56px;align-items:center}
+.sides p{color:#4B4F55;font-size:20px;max-width:27em;min-height:4.6em}
+.flip{display:inline-flex;background:#DAD3C5;border-radius:99px;padding:4px;margin:28px 0 22px}
+.flip button{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:99px;cursor:pointer;transition:background .3s}
+.flip [aria-pressed=true]{background:#fff}
+.view{position:relative;height:470px;perspective:1400px}
+.view .ph{position:absolute;left:50%;top:50%;transition:transform .8s var(--ease),opacity .45s;backface-visibility:hidden}
+.view .pick{background:var(--green);color:#fff;border-color:var(--green)}
+.view[data-side=them] .you{transform:rotateY(-70deg) scale(.9);opacity:0}
+.view[data-side=you] .them{transform:rotateY(70deg) scale(.9);opacity:0}
+.ph .row{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}
+.ph .row b{width:86px;height:17px;background:var(--ink);border-radius:3px}
+.ph .row span{color:var(--ink);font-weight:600}
+@media(max-width:859px){.view{height:370px}}
+@media(min-width:860px){.sides .wrap{grid-template-columns:7fr 5fr}}
+
 /* Card designer */
 .maker{padding:clamp(90px,14vh,150px) 0 60px}
 .maker .top{text-align:center;margin-bottom:clamp(30px,5vh,56px)}

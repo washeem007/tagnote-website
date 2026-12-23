@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TagNote — Let people reach you, not your number</title>
-<meta name="description" content="A QR card for your windscreen. Anyone can scan it to tell you something. Your phone number stays private.">
+<meta name="description" content="A QR card for your windscreen. Anyone can scan it to tell you something. Your number stays private, and nobody needs an app.">
 <meta name="theme-color" content="#FAF8F5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
@@ -25,7 +25,7 @@
   <div class="pin">
     <div id="heroText">
       <h1>Let people reach you, not your number</h1>
-      <p>A QR card for your windscreen. Anyone can scan it to tell you something. Your phone number stays private.</p>
+      <p>A QR card for your windscreen. Anyone can scan it to tell you something. Your number stays private, and nobody needs an app.</p>
       <div class="cta">
         <a class="btn" href="#design">Design your card</a>
         <a class="btn alt" href="#how">See how it works</a>
@@ -63,9 +63,9 @@
         <div class="ph a">
           <small>Person at your car</small>
           <strong>What's happening?</strong>
-          <i class="pick">Blocking me</i>
-          <i>Lights are on</i>
-          <i>Window is open</i>
+          <i class="pick">Blocking access</i>
+          <i>Lights left on</i>
+          <i>Window or door open</i>
           <div class="ok">Owner says: Coming in 2 mins</div>
         </div>
         <div class="ph b">
@@ -73,8 +73,55 @@
           <strong>Your car is blocking someone</strong>
           <i class="pick">Coming in 2 mins</i>
           <i>Coming in 10 mins</i>
-          <i>Thanks for telling me</i>
+          <i>I can't come right now</i>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="noapp" id="noapp">
+    <div class="wrap">
+      <h2>No app.<br>Not for you.<br>Not for them.</h2>
+      <div class="skip">
+        <p>Things nobody has to do:</p>
+        <ul id="skip">
+          <li><s>Download an app</s></li>
+          <li><s>Choose a password</s></li>
+          <li><s>Free up storage</s></li>
+          <li><s>Keep it updated</s></li>
+        </ul>
+      </div>
+      <div class="pair">
+        <div class="up"><h3>They use their camera.</h3><p>The card opens a web page. No sign-in.</p></div>
+        <div class="up"><h3>You use your messages.</h3><p>Alerts arrive as an SMS. Tap the link and reply.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="taps">
+    <div class="wrap">
+      <h2 class="up">Most things take one tap.</h2>
+      <p class="up">They pick from a short list, so there's nothing to type. Want more detail? Turn on short notes for your tag.</p>
+    </div>
+    <div class="slide" id="slide">
+      <ul><li>Blocking access</li><li>Lights left on</li><li>Window or door open</li></ul>
+      <ul><li>Possible damage</li><li>Being towed or clamped</li><li class="red">Child or pet inside</li></ul>
+    </div>
+  </section>
+
+  <section class="sides">
+    <div class="wrap">
+      <div>
+        <h2>Same alert, two screens.</h2>
+        <div class="flip" role="group" aria-label="Choose a screen">
+          <button type="button" data-side="them" aria-pressed="true">What they see</button>
+          <button type="button" data-side="you" aria-pressed="false">What you see</button>
+        </div>
+        <p id="sideText" aria-live="polite">They see the name you gave your tag, and your reply. Your phone number is never on the page.</p>
+      </div>
+      <div class="view" id="view" data-side="them" aria-hidden="true">
+        <div class="ph them"><small>Person at your car</small><strong>Silver Aqua</strong><i>You said: Blocking access</i><div class="ok">Owner says: Coming in 2 mins</div><div class="row">Number <b></b></div></div>
+        <div class="ph you"><small>You</small><strong>Blocking access</strong><i>Silver Aqua, 2 min ago</i><i>&ldquo;Grey van behind you&rdquo;</i><i class="pick">Coming in 2 mins</i><div class="row">Their number <span>Never asked</span></div></div>
       </div>
     </div>
   </section>
@@ -157,8 +204,8 @@
       <h2 class="up">You stay in control.</h2>
       <ul>
         <li class="up">
-          <h3>Private</h3>
-          <p>The person scanning never sees your number.</p>
+          <h3>Notes are your choice</h3>
+          <p>Keep alerts to one tap, or allow short written notes.</p>
         </li>
         <li class="up">
           <h3>Quiet when you want</h3>
@@ -176,8 +223,8 @@
     <div class="wrap">
       <h2 class="up">Questions</h2>
       <details>
-        <summary>Does the person scanning need an app?</summary>
-        <p>No. Their phone camera opens a web page. There's nothing to install and no sign-in.</p>
+        <summary>Does anyone need an app?</summary>
+        <p>No. The person scanning uses their phone camera and a web page. You get an SMS, and manage your tags on a web page. You sign in with your phone number and a code we text you.</p>
       </details>
       <details>
         <summary>What if someone pranks me?</summary>
@@ -209,6 +256,7 @@
 <script src="js/config.js"></script>
 <script src="js/card.js"></script>
 <script src="js/designer.js"></script>
+<script src="js/sides.js"></script>
 <script src="js/scroll.js"></script>
 </body>
 </html>

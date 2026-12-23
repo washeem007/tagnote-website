@@ -14,6 +14,7 @@ Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no externa
 - `js/config.js` — Single place holding `window.TAGNOTE.APP_URL`.
 - `js/card.js` — Card palette, layout definitions, phone-number check, and SVG card renderer.
 - `js/designer.js` — App link wiring, live card designer controls, `localStorage` persistence, and order message.
+- `js/sides.js` — "What they see / What you see" switch.
 - `js/scroll.js` — Scroll-driven movement, sticky scene progression, and reduced-motion fallback.
 - `design/prototype.html` — Original design prototype (reference only; do not edit).
 
