@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TagNote website preview</title>
+<meta name="claude:search" content="Preview of a marketing website for TagNote, a QR contact card for cars. A visitor scrolls through a card that lifts off the page, a three-step story with phones, a live card designer with colours, QR placement and custom text, and a car windscreen scene showing the finished card.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#FAF8F5;--ink:#14161A;--soft:#565A61;--green:#0F5C46;--line:#DDD7CC;--card:#0F5C46;--cardtext:#fff;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:650;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,64px)}
+p{text-wrap:pretty}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--green);color:#fff;font-family:inherit;font-size:17px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s}
+.btn:hover{background:#0B4A38}.btn:active{transform:scale(.97)}
+.btn.alt{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}.btn.alt:hover{background:#0F5C4612}
+:focus-visible{outline:3px solid #2E8F72;outline-offset:3px}
+.cardsvg{display:block;width:100%;height:100%;overflow:visible}
+.cbg{fill:var(--card);transition:fill .55s var(--ease)}.ctx{fill:var(--cardtext);transition:fill .55s var(--ease)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:#FAF8F5E6;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid #14161A14}
+nav .wrap{display:flex;align-items:center;gap:26px;height:56px}
+nav b{font-size:19px;letter-spacing:-.02em;margin-right:auto}
+nav a{font-size:15px;text-decoration:none;color:var(--soft);padding:12px 0}nav a:hover{color:var(--ink)}
+nav a.btn{min-height:36px;padding:0 16px;font-size:15px;color:#fff}
+@media(max-width:640px){nav a:not(.btn){display:none}}
+</style>
+<nav aria-label="Main"><div class="wrap"><b>TagNote</b><a href="#how">How it works</a><a href="#questions">Questions</a><a class="btn" href="#design">Design your card</a></div></nav>
+
+<style>
+.hero{text-align:center}
+.hero .pin{display:flex;flex-direction:column;align-items:center;padding:clamp(36px,7vh,84px) 20px 40px;overflow:clip}
+.hero h1{font-size:clamp(42px,7.4vw,92px);max-width:12em}
+.hero p{font-size:clamp(18px,1.7vw,22px);color:var(--soft);max-width:33em;margin:20px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero .stage{perspective:1300px;margin-top:clamp(30px,5vh,56px)}
+.hero .c{width:min(300px,66vw);transform-style:preserve-3d;filter:drop-shadow(0 30px 34px #14161A33)}
+.motion .hero{height:185vh}
+.motion .hero .pin{position:sticky;top:56px;height:calc(100vh - 56px)}
+</style>
+<header class="hero" id="top"><div class="pin">
+  <div id="heroText"><h1>Let people reach you, not your number</h1>
+  <p style="margin-inline:auto">A QR card for your windscreen. Anyone can scan it to tell you something. Your phone number stays private.</p>
+  <div class="cta"><a class="btn" href="#design">Design your card</a><a class="btn alt" href="#how">See how it works</a></div></div>
+  <div class="stage"><div class="c" id="heroCard" data-card></div></div>
+</div></header>
+
+<style>
+.say{background:var(--ink);color:#fff;padding:clamp(110px,24vh,230px) 0}
+.say p{font-size:clamp(32px,5.6vw,70px);font-weight:650;letter-spacing:-.035em;line-height:1.12;max-width:15.5em}
+</style>
+<section class="say"><div class="wrap"><p id="say">A number on your windscreen is there for everyone to copy. A TagNote card lets them reach you, and nothing more.</p></div></section>
+
+<style>
+.story{background:var(--ink);color:#fff}
+.story .pin{display:grid;gap:40px;padding:60px 0 90px;align-items:center}
+.story h2{font-size:clamp(34px,4.6vw,58px)}
+.story .t{margin-bottom:34px}.story .t p{color:#B9BDC4;font-size:19px;margin-top:14px;max-width:26em}
+.scene{position:relative;height:min(66vh,560px);min-height:400px}
+.scene>*{position:absolute;left:50%;top:50%;transition:transform .9s var(--ease),opacity .6s}
+.scene .c{width:210px;margin-left:-105px;margin-top:-140px}
+.ph{width:228px;height:420px;margin:-210px 0 0 -114px;background:#FAF8F5;color:var(--ink);border-radius:36px;box-shadow:0 0 0 7px #2B2F36,0 0 0 8px #555B64;padding:26px 18px;display:flex;flex-direction:column;gap:9px;font-size:15px}
+.ph small{color:var(--soft);font-size:13px}.ph strong{font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.ph i{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px;transition:background .4s .5s,color .4s .5s,border-color .4s .5s}
+.ph .ok{background:#DCEBE4;color:#0B4A38;border-radius:13px;padding:13px;font-weight:600;transition:opacity .5s .7s}
+.scene .c{transform:translate(-150px,0) scale(.8)}.scene .a{transform:translateX(-10px)}.scene .b{transform:translateX(240px)}
+.scene .pick{background:var(--green);color:#fff;border-color:var(--green)}
+@media(min-width:860px){.story .pin{grid-template-columns:5fr 7fr}}
+.motion .story{height:380vh}
+.motion .story .pin{position:sticky;top:56px;height:calc(100vh - 56px);padding:24px 0}
+.motion .story .texts{position:relative;min-height:230px}
+.motion .story .t{position:absolute;inset:0 0 auto;margin:0;opacity:0;transform:translateY(34px);transition:opacity .5s,transform .8s var(--ease)}
+.motion .story .t.gone{transform:translateY(-34px)}
+.motion .story .t.on{opacity:1;transform:none}
+.motion .scene .c{transform:none}.motion .scene .a{transform:translateY(90vh)}.motion .scene .b{transform:translateX(90vw)}
+.motion .scene[data-s="1"] .c{transform:scale(1.3)}
+.motion .scene[data-s="2"] .c{transform:translate(-128px,-18px) rotate(-7deg) scale(.9);opacity:.75}
+.motion .scene[data-s="2"] .a{transform:translateX(56px)}
+.motion .scene[data-s="3"] .c{transform:translate(-300px,0) rotate(-12deg) scale(.7);opacity:0}
+.motion .scene[data-s="3"] .a{transform:translateX(-132px)}.motion .scene[data-s="3"] .b{transform:translateX(132px)}
+.motion .scene[data-s="2"] .ok{opacity:0}
+@media(max-width:859px){.scene{height:410px;min-height:0}.motion .story .texts{min-height:170px}.motion .story .pin{align-content:center;gap:14px}.ph{zoom:.78}.scene .c{zoom:.8}
+ .motion .scene[data-s="3"] .a{transform:translateX(-118px)}.motion .scene[data-s="3"] .b{transform:translateX(118px)}.scene .a{transform:translateX(-118px)}.scene .b{transform:translateX(118px)}.scene .c{opacity:0}.motion .scene .c{opacity:1}.motion .scene .a{transform:translateY(90vh)}.motion .scene .b{transform:translateX(120vw)}}
+</style>
+<section class="story" id="how"><div class="pin wrap">
+  <div class="texts">
+    <div class="t on"><h2>Stick it inside your windscreen.</h2><p>One small card. Nothing to charge, nothing to install.</p></div>
+    <div class="t"><h2>They scan and tap a reason.</h2><p>Any phone camera works. No app and no sign-in for them.</p></div>
+    <div class="t"><h2>You reply in one tap.</h2><p>You get an SMS. They see your answer on the same page, never your number.</p></div>
+  </div>
+  <div class="scene" data-s="3" aria-hidden="true">
+    <div class="c" data-card></div>
+    <div class="ph a"><small>Person at your car</small><strong>What's happening?</strong><i class="pick">Blocking me</i><i>Lights are on</i><i>Window is open</i><div class="ok">Owner says: Coming in 2 mins</div></div>
+    <div class="ph b"><small>You</small><strong>Your car is blocking someone</strong><i class="pick">Coming in 2 mins</i><i>Coming in 10 mins</i><i>Thanks for telling me</i></div>
+  </div>
+</div></section>
+
+<style>
+.maker{padding:clamp(90px,14vh,150px) 0 60px}
+.maker .top{text-align:center;margin-bottom:clamp(30px,5vh,56px)}
+.maker .top p{color:var(--soft);font-size:19px;margin-top:14px}
+.desk{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:860px){.desk{grid-template-columns:7fr 5fr}}
+.table{background:#ECE7DD;border-radius:32px;height:clamp(390px,60vh,570px);display:grid;place-items:center;perspective:1200px;overflow:hidden;touch-action:pan-y}
+.table .c{height:64%;transition:transform .5s var(--ease);transform-style:preserve-3d;filter:drop-shadow(0 26px 26px #14161A3B)}
+.table .c[data-l=right],.table .c[data-l=left]{height:auto;width:min(74%,430px)}
+fieldset{border:0;padding:0;margin:0 0 30px}
+legend,.lab{font-weight:600;font-size:17px;padding:0;margin-bottom:12px;display:flex;width:100%;justify-content:space-between}
+legend span,.lab span{font-weight:400;color:var(--soft)}
+.cols{display:flex;flex-wrap:wrap;gap:12px}
+.cols label{position:relative;width:44px;height:44px}
+.cols input,.lay input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.cols i{display:block;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px #14161A2B;transition:box-shadow .25s,transform .25s var(--ease)}
+.cols input:checked+i{box-shadow:inset 0 0 0 1px #14161A2B,0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.cols input:focus-visible+i,.lay input:focus-visible+i{outline:3px solid #2E8F72;outline-offset:6px}
+.lay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lay label{position:relative;text-align:center;font-size:14px}
+.lay i{display:grid;place-items:center;height:74px;border:1.5px solid var(--line);border-radius:16px;background:#fff;margin-bottom:6px;transition:border-color .25s}
+.lay input:checked+i{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+#text{width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-family:inherit;font-size:18px;font-weight:500;padding:0 16px}
+#text:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px #0F5C4626}
+#err{color:#B42318;font-size:15px;min-height:24px;margin-top:6px}
+</style>
+<section class="maker" id="design"><div class="wrap">
+  <div class="top"><h2>Make it yours.</h2><p>Change anything. The card updates as you go.</p></div>
+  <div class="desk">
+    <div class="table" id="table"><div class="c" id="live" data-card></div></div>
+    <form id="form">
+      <fieldset><legend>Colour <span id="cname">Emerald</span></legend><div class="cols" id="cols"></div></fieldset>
+      <fieldset><legend>Where the QR goes</legend><div class="lay" id="lay"></div></fieldset>
+      <label class="lab" for="text">Your text <span id="count"></span></label>
+      <input id="text" maxlength="20" autocomplete="off" aria-describedby="err">
+      <div id="err" aria-live="polite"></div>
+      <a class="btn" href="#yours" style="width:100%">See it on a car</a>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.yours{background:#DDE5E1}
+.yours .pin{position:relative;overflow:hidden;height:min(100vh,760px)}
+.yours #car{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:visible}
+.buy{position:absolute;inset:0 0 auto;text-align:center;padding:clamp(30px,6vh,64px) 20px 0;transition:opacity .5s,transform .8s var(--ease)}
+.buy p{font-size:19px;color:#3C4A45;margin:12px 0 22px}
+#msg{min-height:26px;font-size:16px;margin:12px 0 0;color:var(--ink)}
+.motion .yours{height:270vh}
+.motion .yours .pin{position:sticky;top:56px;height:calc(100vh - 56px)}
+.motion .buy.off{opacity:0;transform:translateY(-26px);visibility:hidden}
+</style>
+<section class="yours" id="yours"><div class="pin" id="park">
+<svg id="car" viewBox="0 0 1200 750" aria-hidden="true">
+  <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#50616A"/><stop offset="1" stop-color="#1F282D"/></linearGradient><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F4F2"/><stop offset="1" stop-color="#B9C0BC"/></linearGradient><clipPath id="ws"><path d="M392 182Q600 158 808 182Q880 280 948 398Q600 372 252 398Q320 280 392 182Z"/></clipPath></defs>
+  <rect x="-3000" y="640" width="7200" height="2600" fill="#B8C4BE"/>
+  <ellipse cx="600" cy="668" rx="500" ry="26" fill="#8FA097"/>
+  <rect x="172" y="560" width="112" height="112" rx="26" fill="#1D2125"/><rect x="916" y="560" width="112" height="112" rx="26" fill="#1D2125"/>
+  <path d="M362 176Q600 128 838 176Q920 280 988 404Q1062 430 1070 520L1064 612Q1060 640 1024 640H176Q140 640 136 612L130 520Q138 430 212 404Q280 280 362 176Z" fill="url(#bd)"/>
+  <path d="M150 352Q152 322 196 322Q236 324 244 372L236 392Q170 398 150 352Z" fill="#D6DAD7"/><path d="M1050 352Q1048 322 1004 322Q964 324 956 372L964 392Q1030 398 1050 352Z" fill="#D6DAD7"/>
+  <path d="M392 182Q600 158 808 182Q880 280 948 398Q600 372 252 398Q320 280 392 182Z" fill="url(#gl)"/>
+  <g clip-path="url(#ws)"><path d="M430 420V312Q432 276 476 274H520Q560 276 562 312V420Z" fill="#161D21"/><path d="M640 420V312Q642 276 686 274H730Q770 276 772 312V420Z" fill="#161D21"/><rect x="456" y="236" width="82" height="50" rx="18" fill="#161D21"/><rect x="664" y="236" width="82" height="50" rx="18" fill="#161D21"/><path d="M640 400A74 60 0 0 1 788 400" fill="none" stroke="#0D1215" stroke-width="13"/><path d="M560 150L420 420H520L660 150Z" fill="#fff" opacity=".07"/><path d="M690 150L550 420H576L716 150Z" fill="#fff" opacity=".07"/></g>
+  <rect x="566" y="180" width="68" height="22" rx="9" fill="#0F1417"/>
+  <g id="carcard"></g>
+  <path d="M590 398Q470 380 400 392M900 396Q780 372 690 386" fill="none" stroke="#0F1417" stroke-width="6" stroke-linecap="round"/>
+  <path d="M222 410Q600 382 978 410Q930 470 906 500Q600 470 294 500Q270 470 222 410Z" fill="#fff" opacity=".5"/>
+  <path d="M160 488Q240 470 330 508Q322 548 262 550Q176 548 160 488Z" fill="#F9FBFA" stroke="#8E9894" stroke-width="4"/><path d="M1040 488Q960 470 870 508Q878 548 938 550Q1024 548 1040 488Z" fill="#F9FBFA" stroke="#8E9894" stroke-width="4"/>
+  <circle cx="246" cy="516" r="17" fill="#CBD6D2"/><circle cx="954" cy="516" r="17" fill="#CBD6D2"/>
+  <path d="M398 516H802L780 566H420Z" fill="#23292D"/><path d="M412 532H788M418 549H782" stroke="#59636A" stroke-width="4"/>
+  <rect x="512" y="582" width="176" height="40" rx="6" fill="#fff" stroke="#8E9894" stroke-width="2"/><text x="600" y="611" text-anchor="middle" font-size="27" font-weight="700" fill="#14161A" font-family="Arial,sans-serif">CAB-1234</text>
+</svg>
+<div class="buy" id="buy"><h2>That's your card.</h2><p>On the glass, ready to be scanned.</p><button class="btn" id="order" type="button">Order now</button><p id="msg" aria-live="polite"></p></div>
+</div></section>
+
+<style>
+.why{padding:clamp(90px,14vh,150px) 0}
+.why ul{list-style:none;padding:0;margin:clamp(30px,5vh,54px) 0 0;display:grid;gap:34px 48px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.why li{border-top:2px solid var(--ink);padding-top:16px}.why h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}.why li p{color:var(--soft)}
+.qs{padding-bottom:clamp(90px,14vh,150px)}
+.qs details{border-bottom:1px solid var(--line)}.qs h2{margin-bottom:26px}
+.qs summary{cursor:pointer;font-size:20px;font-weight:600;padding:20px 0;letter-spacing:-.01em}.qs details p{color:var(--soft);padding-bottom:22px;max-width:42em}
+.end{background:var(--green);color:#fff;text-align:center;padding:clamp(80px,14vh,140px) 20px}.end .btn{background:#fff;color:var(--green);margin-top:28px}
+footer{padding:26px 0;font-size:14px;color:var(--soft)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.motion .up{opacity:0;transform:translateY(46px);transition:opacity .8s,transform 1s var(--ease)}.motion .up.in{opacity:1;transform:none}
+</style>
+<section class="why"><div class="wrap"><h2 class="up">You stay in control.</h2><ul>
+<li class="up"><h3>Private</h3><p>The person scanning never sees your number.</p></li>
+<li class="up"><h3>Quiet when you want</h3><p>Mute alerts for today or pause your tag.</p></li>
+<li class="up"><h3>Hard to abuse</h3><p>Limits stop repeat alerts, and you can block a person.</p></li></ul></div></section>
+<section class="qs" id="questions"><div class="wrap"><h2 class="up">Questions</h2>
+<details><summary>Does the person scanning need an app?</summary><p>No. Their phone camera opens a web page. There's nothing to install and no sign-in.</p></details>
+<details><summary>What if someone pranks me?</summary><p>You can ignore it, mute alerts for the day, block that person or report it. If several alerts go unanswered, your tag pauses itself.</p></details>
+<details><summary>What data do you keep?</summary><p>Your phone number, tag names, alerts and replies. Alerts are deleted after 90 days, and you can delete your account at any time.</p></details></div></section>
+<section class="end"><h2>Put one on your car.</h2><a class="btn" href="#design">Design your card</a></section>
+<footer><div class="wrap"><span>TagNote, Sri Lanka</span><span>Preview only. The QR shown is a sample and orders aren't open.</span></div></footer>
+
+<script>
+{
+const QR="M0 0.5h7m2 0h2m1 0h2m4 0h7m-25 1h1m5 0h1m2 0h2m2 0h1m2 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h6m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m4 0h2m3 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m3 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m5 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h2m5 0h1m-15 1h2m3 0h1m2 0h1m1 0h1m1 0h4m1 0h2m1 0h1m-22 1h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m1 0h1m2 0h1m-25 1h1m3 0h6m1 0h8m5 0h1m-25 1h1m3 0h2m1 0h2m1 0h1m6 0h1m3 0h1m1 0h1m-24 1h3m2 0h2m1 0h1m1 0h1m2 0h4m1 0h1m2 0h4m-22 1h1m4 0h1m3 0h1m2 0h1m2 0h2m1 0h2m1 0h1m-25 1h3m3 0h1m1 0h2m2 0h2m1 0h1m3 0h3m2 0h1m-21 1h1m5 0h1m1 0h2m2 0h2m3 0h1m-22 1h2m2 0h1m1 0h3m2 0h1m3 0h7m2 0h1m-17 1h1m2 0h1m1 0h2m1 0h1m3 0h4m-24 1h7m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m4 0h1m1 0h1m1 0h2m3 0h2m1 0h2m-25 1h1m1 0h3m1 0h1m2 0h4m2 0h6m2 0h2m-25 1h1m1 0h3m1 0h1m6 0h1m3 0h1m2 0h2m1 0h1m-24 1h1m1 0h3m1 0h1m1 0h1m3 0h1m6 0h6m-25 1h1m5 0h1m1 0h1m7 0h1m2 0h1m1 0h1m-22 1h7m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1",N=25;
+const COLS=[["Emerald","#0F5C46","#fff"],["Ink","#14161A","#fff"],["Navy","#1E3A5F","#fff"],["Burgundy","#6E1F2B","#fff"],["Sky","#BCD7E6","#14161A"],["Sand","#E6D8BD","#14161A"],["Yellow","#F2C230","#14161A"],["White","#FFFFFF","#14161A"]];
+const LAYS={below:["Below",240,320],right:["Right",380,214],left:["Left",380,214],round:["Round",300,300]};
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let S={c:0,l:"below",t:"Need me to move?"};
+try{const o=JSON.parse(localStorage.getItem("tagnote-card"));if(o&&COLS[o.c]&&LAYS[o.l]&&typeof o.t=="string"&&!bad(o.t))S={c:o.c,l:o.l,t:o.t.slice(0,20)}}catch(e){}
+function bad(t){return(t.match(/\d/g)||[]).length>=7}
+
+// One function draws the card everywhere, so every preview always matches.
+const FF='font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif"';
+const txt=(x,y,s,w,t,a="middle")=>`<text class="ctx" x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" ${FF}>${esc(t)}</text>`;
+const qr=(x,y,s)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="10" fill="#fff"/><svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="-4 -4 ${N+8} ${N+8}" shape-rendering="crispEdges"><path d="${QR}" stroke="#14161A" fill="none"/></svg>`;
+const pen=document.createElement("canvas").getContext("2d");pen.font="700 100px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const fit=(t,max,w)=>Math.min(max,w/(Math.max(pen.measureText(t).width,1)/100)*.97);
+function lines(t){const o=[];for(const w of t.split(/\s+/)){const l=o[o.length-1];l!==undefined&&(l+" "+w).length<=10?o[o.length-1]=l+" "+w:o.push(w)}return o}
+function card(attr=""){
+  const[,w,h]=LAYS[S.l],t=S.t.trim();let b;
+  if(S.l=="round")b=`<circle class="cbg" cx="150" cy="150" r="150"/><circle cx="150" cy="150" r="149" fill="none" stroke="#14161A" stroke-opacity=".12"/>`+txt(150,64,fit(t,24,188),700,t)+qr(74,80,152)+txt(150,257,13,500,"Scan to send a note")+txt(150,277,12,700,"TagNote");
+  else{
+    b=`<rect class="cbg" width="${w}" height="${h}" rx="20"/><rect x=".5" y=".5" width="${w-1}" height="${h-1}" rx="19.5" fill="none" stroke="#14161A" stroke-opacity=".12"/>`;
+    if(S.l=="below")b+=txt(120,45,fit(t,24,204),700,t)+qr(24,64,192)+txt(120,281,14,500,"Scan to send me a note")+txt(120,303,12,700,"TagNote");
+    else{const q=S.l=="right"?188:18,x=S.l=="right"?20:212,L=lines(t),f=Math.min(27,...L.map(l=>fit(l,27,148)));
+      b+=qr(q,20,174)+L.map((l,i)=>txt(x,24+f*.8+i*f*1.12,f,700,l,"start")).join("")+txt(x,172,13,500,"Scan to send a note","start")+txt(x,192,12,700,"TagNote","start")}
+  }
+  return`<svg class="cardsvg" viewBox="0 0 ${w} ${h}" ${attr} role="img" aria-label="${esc((t||"Blank")+", "+COLS[S.c][0]+" card, QR "+LAYS[S.l][0].toLowerCase())}">${b}</svg>`;
+}
+const CX=352,CY=346;
+function draw(){
+  document.querySelectorAll("[data-card]").forEach(e=>{e.innerHTML=card();e.dataset.l=S.l;e.style.aspectRatio=LAYS[S.l][1]+"/"+LAYS[S.l][2];if(e.closest(".scene"))e.style.marginTop=-105*LAYS[S.l][2]/LAYS[S.l][1]+"px"});
+  const[,w,h]=LAYS[S.l],k=S.l=="below"?.21:.2;
+  $("carcard").innerHTML=card(`x="${CX-w*k/2}" y="${CY-h*k/2}" width="${w*k}" height="${h*k}"`).replace('class="cardsvg"','overflow="visible"');
+  $("count").textContent=S.t.length+" of 20";
+}
+function tint(){const[n,c,t]=COLS[S.c],r=document.documentElement.style;r.setProperty("--card",c);r.setProperty("--cardtext",t);$("cname").textContent=n;document.querySelectorAll("[data-card]>svg").forEach(e=>e.setAttribute("aria-label",(S.t||"Blank")+", "+n+" card"))}
+const keep=()=>{try{localStorage.setItem("tagnote-card",JSON.stringify(S))}catch(e){}};
+
+$("cols").innerHTML=COLS.map(([n,c],i)=>`<label title="${n}"><input type="radio" name="c" value="${i}" aria-label="${n}"${i==S.c?" checked":""}><i style="background:${c}"></i></label>`).join("");
+const mini={below:'<rect x="9" y="1" width="26" height="36" rx="4"/><rect class="q" x="14" y="12" width="16" height="16"/>',right:'<rect x="1" y="6" width="42" height="26" rx="4"/><rect class="q" x="23" y="11" width="16" height="16"/>',left:'<rect x="1" y="6" width="42" height="26" rx="4"/><rect class="q" x="5" y="11" width="16" height="16"/>',round:'<circle cx="22" cy="19" r="18"/><rect class="q" x="14" y="11" width="16" height="16"/>'};
+$("lay").innerHTML=Object.keys(LAYS).map(k=>`<label><input type="radio" name="l" value="${k}"${k==S.l?" checked":""}><i><svg width="44" height="38" fill="#0F5C46" aria-hidden="true">${mini[k].replace('class="q"','fill="#fff"')}</svg></i>${LAYS[k][0]}</label>`).join("");
+$("text").value=S.t;tint();draw();
+
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,live=$("live");
+$("cols").onchange=e=>{S.c=+e.target.value;tint();keep()};
+$("lay").onchange=async e=>{
+  S.l=e.target.value;keep();
+  if(calm||!live.animate)return draw();
+  try{await live.animate([{transform:"rotateY(0)"},{transform:"rotateY(90deg)"}],{duration:190,easing:"ease-in"}).finished}catch(x){}
+  draw();live.animate([{transform:"rotateY(-90deg)"},{transform:"rotateY(0)"}],{duration:420,easing:"cubic-bezier(.2,.9,.3,1)"});
+};
+$("text").oninput=e=>{const b=bad(e.target.value);$("err").textContent=b?"Leave phone numbers off. Keeping yours private is the point.":"";e.target.setAttribute("aria-invalid",b);if(!b){S.t=e.target.value;draw();keep()}};
+$("form").onsubmit=e=>e.preventDefault();
+$("order").onclick=()=>$("msg").textContent="Preview only. On the real site, this opens the order form with this design.";
+if(!calm&&matchMedia("(hover:hover)").matches){
+  $("table").onpointermove=e=>{const r=$("table").getBoundingClientRect();live.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*26}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*20}deg)`};
+  $("table").onpointerleave=()=>live.style.transform="";
+}
+
+// Scroll-driven movement
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,p)=>a+(b-a)*p,ease=p=>p*p*(3-2*p);
+const car=$("car"),park=$("park");
+function place(p){
+  const W=park.clientWidth,H=park.clientHeight,small=W<760;
+  const k1=small?W*1.75/1200:Math.min(W*.96/1200,H*.74/750),x1=small?W*.42:(W-1200*k1)/2+CX*k1,y1=small?H*.66:H-710*k1+CY*k1;
+  const k0=Math.min(H*.6/67,W*.7/76),k=k0*Math.pow(k1/k0,p),q=(k0-k)/(k0-k1);
+  car.style.transform=`translate(${mix(W/2,x1,q)-CX*k}px,${mix(H/2,y1,q)-CY*k}px) scale(${k})`;
+}
+if(calm){place(1);addEventListener("resize",()=>place(1))}
+else{
+  document.documentElement.classList.add("motion");
+  const say=$("say");say.innerHTML=say.textContent.split(" ").map(w=>`<span>${w}</span>`).join(" ");
+  const words=[...say.children],hero=$("top"),story=$("how"),scene=story.querySelector(".scene"),ts=[...story.querySelectorAll(".t")],yours=$("yours");
+  const prog=e=>{const r=e.getBoundingClientRect();return clamp((56-r.top)/(r.height-innerHeight+56))};
+  let due=0;
+  const frame=()=>{
+    due=0;const h=prog(hero),e=ease(h);
+    $("heroCard").style.transform=`translateY(${mix(0,-innerHeight*.36,e)}px) rotateX(${mix(38,0,e)}deg) rotateZ(${mix(-9,0,e)}deg) scale(${mix(1,1.22,e)})`;
+    $("heroText").style.opacity=clamp(1-h*2.6);$("heroText").style.transform=`translateY(${-h*110}px)`;$("heroText").style.visibility=h>.42?"hidden":"";
+    const r=say.getBoundingClientRect(),sp=clamp((innerHeight*.82-r.top)/(innerHeight*.45+r.height*.6));
+    words.forEach((w,i)=>w.style.opacity=mix(.16,1,clamp(sp*words.length*1.1-i)));
+    const s=Math.min(3,1+Math.floor(prog(story)*3));
+    if(scene.dataset.s!=s||!scene.dataset.go){scene.dataset.s=s;scene.dataset.go=1;ts.forEach((t,i)=>{t.classList.toggle("on",i==s-1);t.classList.toggle("gone",i<s-1)})}
+    const y=prog(yours);place(ease(clamp((y-.08)/.62)));$("buy").classList.toggle("off",y<.62);
+  };
+  const ask=()=>{if(!due)due=requestAnimationFrame(frame)};
+  addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);frame();
+  const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".up").forEach(e=>io.observe(e));
+  document.querySelector('a[href="#yours"]').onclick=e=>{e.preventDefault();scrollTo({top:yours.offsetTop+(yours.offsetHeight-innerHeight)*.86,behavior:"smooth"})};
+}
+}
+</script>
+</body>
+</html>

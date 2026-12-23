@@ -1,0 +1,20 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs, temp files, and local secrets
+*.log
+*.tmp
+.env
+.env.*
+
+# Dependencies (none used, kept as a safeguard)
+node_modules/

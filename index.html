@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TagNote — Let people reach you, not your number</title>
+<meta name="description" content="A QR card for your windscreen. Anyone can scan it to tell you something. Your phone number stays private.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">TagNote</a>
+    <a class="nav-link" href="#how">How it works</a>
+    <a class="nav-link" href="#questions">Questions</a>
+    <a class="signin" data-app-path="/signup">Sign in</a>
+    <a class="btn" href="#design">Design your card</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="pin">
+    <div id="heroText">
+      <h1>Let people reach you, not your number</h1>
+      <p>A QR card for your windscreen. Anyone can scan it to tell you something. Your phone number stays private.</p>
+      <div class="cta">
+        <a class="btn" href="#design">Design your card</a>
+        <a class="btn alt" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="stage"><div class="c" id="heroCard" data-card></div></div>
+  </div>
+</header>
+
+<main>
+  <section class="say">
+    <div class="wrap">
+      <p id="say">A number on your windscreen is there for everyone to copy. A TagNote card lets them reach you, and nothing more.</p>
+    </div>
+  </section>
+
+  <section class="story" id="how">
+    <div class="pin wrap">
+      <div class="texts">
+        <div class="t on">
+          <h2>Stick it inside your windscreen.</h2>
+          <p>One small card. Nothing to charge, nothing to install.</p>
+        </div>
+        <div class="t">
+          <h2>They scan and tap a reason.</h2>
+          <p>Any phone camera works. No app and no sign-in for them.</p>
+        </div>
+        <div class="t">
+          <h2>You reply in one tap.</h2>
+          <p>You get an SMS. They see your answer on the same page, never your number.</p>
+        </div>
+      </div>
+      <div class="scene" data-s="3" aria-hidden="true">
+        <div class="c" data-card></div>
+        <div class="ph a">
+          <small>Person at your car</small>
+          <strong>What's happening?</strong>
+          <i class="pick">Blocking me</i>
+          <i>Lights are on</i>
+          <i>Window is open</i>
+          <div class="ok">Owner says: Coming in 2 mins</div>
+        </div>
+        <div class="ph b">
+          <small>You</small>
+          <strong>Your car is blocking someone</strong>
+          <i class="pick">Coming in 2 mins</i>
+          <i>Coming in 10 mins</i>
+          <i>Thanks for telling me</i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="maker" id="design">
+    <div class="wrap">
+      <div class="top">
+        <h2>Make it yours.</h2>
+        <p>Change anything. The card updates as you go.</p>
+      </div>
+      <div class="desk">
+        <div class="table" id="table"><div class="c" id="live" data-card></div></div>
+        <form id="form">
+          <fieldset>
+            <legend>Colour <span id="cname">Emerald</span></legend>
+            <div class="cols" id="cols"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Where the QR goes</legend>
+            <div class="lay" id="lay"></div>
+          </fieldset>
+          <label class="lab" for="text">Your text <span id="count"></span></label>
+          <input id="text" maxlength="20" autocomplete="off" aria-describedby="err">
+          <div id="err" aria-live="polite"></div>
+          <a class="btn full" href="#yours">See it on a car</a>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="yours" id="yours">
+    <div class="pin" id="park">
+      <svg id="car" viewBox="0 0 1200 750" aria-hidden="true">
+        <defs>
+          <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#50616A"/><stop offset="1" stop-color="#1F282D"/></linearGradient>
+          <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F4F2"/><stop offset="1" stop-color="#B9C0BC"/></linearGradient>
+          <clipPath id="ws"><path d="M392 182Q600 158 808 182Q880 280 948 398Q600 372 252 398Q320 280 392 182Z"/></clipPath>
+        </defs>
+        <rect x="-3000" y="640" width="7200" height="2600" fill="#B8C4BE"/>
+        <ellipse cx="600" cy="668" rx="500" ry="26" fill="#8FA097"/>
+        <rect x="172" y="560" width="112" height="112" rx="26" fill="#1D2125"/>
+        <rect x="916" y="560" width="112" height="112" rx="26" fill="#1D2125"/>
+        <path d="M362 176Q600 128 838 176Q920 280 988 404Q1062 430 1070 520L1064 612Q1060 640 1024 640H176Q140 640 136 612L130 520Q138 430 212 404Q280 280 362 176Z" fill="url(#bd)"/>
+        <path d="M150 352Q152 322 196 322Q236 324 244 372L236 392Q170 398 150 352Z" fill="#D6DAD7"/>
+        <path d="M1050 352Q1048 322 1004 322Q964 324 956 372L964 392Q1030 398 1050 352Z" fill="#D6DAD7"/>
+        <path d="M392 182Q600 158 808 182Q880 280 948 398Q600 372 252 398Q320 280 392 182Z" fill="url(#gl)"/>
+        <g clip-path="url(#ws)">
+          <path d="M430 420V312Q432 276 476 274H520Q560 276 562 312V420Z" fill="#161D21"/>
+          <path d="M640 420V312Q642 276 686 274H730Q770 276 772 312V420Z" fill="#161D21"/>
+          <rect x="456" y="236" width="82" height="50" rx="18" fill="#161D21"/>
+          <rect x="664" y="236" width="82" height="50" rx="18" fill="#161D21"/>
+          <path d="M640 400A74 60 0 0 1 788 400" fill="none" stroke="#0D1215" stroke-width="13"/>
+          <path d="M560 150L420 420H520L660 150Z" fill="#fff" opacity=".07"/>
+          <path d="M690 150L550 420H576L716 150Z" fill="#fff" opacity=".07"/>
+        </g>
+        <rect x="566" y="180" width="68" height="22" rx="9" fill="#0F1417"/>
+        <g id="carcard"></g>
+        <path d="M590 398Q470 380 400 392M900 396Q780 372 690 386" fill="none" stroke="#0F1417" stroke-width="6" stroke-linecap="round"/>
+        <path d="M222 410Q600 382 978 410Q930 470 906 500Q600 470 294 500Q270 470 222 410Z" fill="#fff" opacity=".5"/>
+        <path d="M160 488Q240 470 330 508Q322 548 262 550Q176 548 160 488Z" fill="#F9FBFA" stroke="#8E9894" stroke-width="4"/>
+        <path d="M1040 488Q960 470 870 508Q878 548 938 550Q1024 548 1040 488Z" fill="#F9FBFA" stroke="#8E9894" stroke-width="4"/>
+        <circle cx="246" cy="516" r="17" fill="#CBD6D2"/>
+        <circle cx="954" cy="516" r="17" fill="#CBD6D2"/>
+        <path d="M398 516H802L780 566H420Z" fill="#23292D"/>
+        <path d="M412 532H788M418 549H782" stroke="#59636A" stroke-width="4"/>
+        <rect x="512" y="582" width="176" height="40" rx="6" fill="#fff" stroke="#8E9894" stroke-width="2"/>
+        <text x="600" y="611" text-anchor="middle" font-size="27" font-weight="700" fill="#14161A" font-family="Arial,sans-serif">CAB-1234</text>
+      </svg>
+      <div class="buy" id="buy">
+        <h2>That's your card.</h2>
+        <p>On the glass, ready to be scanned.</p>
+        <button class="btn" id="order" type="button">Order now</button>
+        <p id="msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <h2 class="up">You stay in control.</h2>
+      <ul>
+        <li class="up">
+          <h3>Private</h3>
+          <p>The person scanning never sees your number.</p>
+        </li>
+        <li class="up">
+          <h3>Quiet when you want</h3>
+          <p>Mute alerts for today or pause your tag.</p>
+        </li>
+        <li class="up">
+          <h3>Hard to abuse</h3>
+          <p>Limits stop repeat alerts, and you can block a person.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="qs" id="questions">
+    <div class="wrap">
+      <h2 class="up">Questions</h2>
+      <details>
+        <summary>Does the person scanning need an app?</summary>
+        <p>No. Their phone camera opens a web page. There's nothing to install and no sign-in.</p>
+      </details>
+      <details>
+        <summary>What if someone pranks me?</summary>
+        <p>You can ignore it, mute alerts for the day, block that person or report it. If several alerts go unanswered, your tag pauses itself.</p>
+      </details>
+      <details>
+        <summary>What data do you keep?</summary>
+        <p>Your phone number, tag names, alerts and replies. Alerts are deleted after 90 days, and you can delete your account at any time.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>Put one on your car.</h2>
+    <a class="btn" href="#design">Design your card</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-meta">
+      <span>TagNote, Sri Lanka</span>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <span>Sample QR shown. Ordering opens soon.</span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/card.js"></script>
+<script src="js/designer.js"></script>
+<script src="js/scroll.js"></script>
+</body>
+</html>
