@@ -15,6 +15,7 @@ Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no externa
 - `js/card.js`: draws the card
 - `js/designer.js`: the card designer
 - `js/demo.js`: the "Try it" demo
+- `js/words.js`: the changing card on the first screen, and the changing word in the last line
 - `js/scroll.js`: movement that follows the scroll
 - `og.png`: the picture shown when the link is shared
 - `_headers`, `_redirects`: security headers and short links, read by Cloudflare

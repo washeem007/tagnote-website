@@ -53,8 +53,7 @@
   const mini = {
     below: '<rect x="9" y="1" width="26" height="36" rx="4"/><rect class="q" x="14" y="12" width="16" height="16"/>',
     right: '<rect x="1" y="6" width="42" height="26" rx="4"/><rect class="q" x="23" y="11" width="16" height="16"/>',
-    left: '<rect x="1" y="6" width="42" height="26" rx="4"/><rect class="q" x="5" y="11" width="16" height="16"/>',
-    round: '<circle cx="22" cy="19" r="18"/><rect class="q" x="14" y="11" width="16" height="16"/>'
+    left: '<rect x="1" y="6" width="42" height="26" rx="4"/><rect class="q" x="5" y="11" width="16" height="16"/>'
   };
   $("lay").innerHTML = Object.keys(LAYS)
     .map(
@@ -106,6 +105,12 @@
       draw(S);
       keep();
     }
+  };
+
+  $("ideas").onclick = (e) => {
+    if (e.target.tagName !== "BUTTON") return;
+    $("text").value = e.target.textContent;
+    $("text").dispatchEvent(new Event("input"));
   };
 
   $("form").onsubmit = (e) => e.preventDefault();

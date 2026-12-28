@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TagNote: let people reach you, not your number</title>
-<meta name="description" content="A QR tag for your car. Anyone can scan it to reach you. Your number stays private, and nobody needs an app.">
+<meta name="description" content="A QR tag for your car, bag, pet or home. Anyone can scan it to reach you. Your number stays private, and nobody needs an app.">
 <meta name="theme-color" content="#FAF8F5">
 <link rel="canonical" href="https://tagnote.lk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TagNote">
 <meta property="og:url" content="https://tagnote.lk/">
 <meta property="og:title" content="Let people reach you, not your number">
-<meta property="og:description" content="A QR tag for your car. Anyone can scan it to reach you, and your number stays private.">
+<meta property="og:description" content="A QR tag for your car, bag, pet or home. Anyone can scan it to reach you, and your number stays private.">
 <meta property="og:image" content="https://tagnote.lk/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,7 +39,7 @@
   <div class="wrap">
     <div class="intro">
       <h1>Let people reach you, not your number</h1>
-      <p>A small QR tag for your car. Anyone can scan it and tell you what's wrong. Your number stays private.</p>
+      <p>A small QR tag for your car, bag, pet or home. Anyone can scan it to send you a message. Your number stays private.</p>
       <div class="cta">
         <a class="btn light" href="/signup" data-app-path="/signup"><span>Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn clear" href="#try">Try it here</a>
@@ -51,17 +51,17 @@
       </ul>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
-      <div class="pane"><div class="c" data-card></div></div>
-      <div class="chip in"><i class="dot"></i><div><b>Blocking access</b><small>WP CAB-1234, just now</small></div></div>
-      <div class="chip out"><i class="tick"></i><div><b>Coming in 2 mins</b><small>Your reply, sent</small></div></div>
+      <div class="pane"><div class="c" id="heroCard"></div></div>
+      <div class="chip in"><i class="dot"></i><div><b id="heroSay">Blocking access</b><small id="heroTag">WP CAB-1234, just now</small></div></div>
+      <div class="chip out"><i class="tick"></i><div><b id="heroReply">Coming in 2 mins</b><small>Your reply, sent</small></div></div>
     </div>
   </div>
 </header>
 
 <main id="main">
   <section class="say">
-    <div class="wrap">
-      <p id="say">A number on your windscreen is there for everyone to copy. A TagNote card lets them reach you, and nothing more.</p>
+    <div class="wrap pin">
+      <p id="say"><s>A number on your windscreen is there for everyone to copy.</s> A TagNote card lets them reach you, and nothing more.</p>
     </div>
   </section>
 
@@ -69,15 +69,21 @@
     <div class="wrap">
       <div class="top">
         <h2>Try it. Tap a reason.</h2>
-        <p id="hint" aria-live="polite">You're standing next to a parked car, and you've just scanned its tag.</p>
+        <p id="hint" aria-live="polite">You've just scanned the tag on a parked car.</p>
+      </div>
+      <div class="kindpick" id="kinds" role="group" aria-label="What is the tag on?">
+        <button type="button" aria-pressed="true">Car</button>
+        <button type="button" aria-pressed="false">Bag</button>
+        <button type="button" aria-pressed="false">Pet</button>
+        <button type="button" aria-pressed="false">Home</button>
       </div>
       <div class="demo" id="demo" data-step="1" data-show="them">
         <div class="flow">
           <figure class="them">
-            <figcaption>Person at the car</figcaption>
+            <figcaption>Person who scans</figcaption>
             <div class="ph">
               <div class="scr s1">
-                <small>WP CAB-1234</small>
+                <small data-tag>WP CAB-1234</small>
                 <strong>What's happening?</strong>
                 <div id="reasons">
                   <button type="button">Blocking access</button>
@@ -88,17 +94,30 @@
                 </div>
               </div>
               <div class="scr s2">
-                <small>WP CAB-1234</small>
+                <small data-tag>WP CAB-1234</small>
                 <strong>The owner has been told</strong>
                 <p class="said">You said: <span data-reason>Blocking access</span></p>
                 <p class="wait"><i></i><i></i><i></i><span>Waiting for a reply</span></p>
               </div>
               <div class="scr s3">
-                <small>WP CAB-1234</small>
+                <small data-tag>WP CAB-1234</small>
                 <strong>The owner replied</strong>
                 <p class="said">You said: <span data-reason>Blocking access</span></p>
                 <p class="ok" data-reply>Coming in 2 mins</p>
-                <p class="num">Owner's number <b></b></p>
+              </div>
+              <div class="scr s4">
+                <small data-tag>WP CAB-1234</small>
+                <strong>The owner would like to call you</strong>
+                <p class="said">Share your number only if you're happy to.</p>
+                <div id="share">
+                  <button type="button" class="main">Share my number</button>
+                  <button type="button">No thanks</button>
+                </div>
+              </div>
+              <div class="scr s5">
+                <small data-tag>WP CAB-1234</small>
+                <strong data-theirs>Number shared</strong>
+                <p class="ok" data-theirs2>The owner may call you soon.</p>
               </div>
             </div>
           </figure>
@@ -108,10 +127,10 @@
               <div class="scr s1 quiet">
                 <span class="moon"></span>
                 <strong>All quiet</strong>
-                <p>Your car is fine.</p>
+                <p>No one needs you right now.</p>
               </div>
               <div class="scr s2">
-                <div class="note"><small>TagNote, now</small><b data-reason>Blocking access</b><span>WP CAB-1234</span></div>
+                <div class="note"><small>TagNote, now</small><b data-reason>Blocking access</b><span data-tag>WP CAB-1234</span></div>
                 <strong>Reply in one tap</strong>
                 <div id="replies">
                   <button type="button">Coming in 2 mins</button>
@@ -119,11 +138,22 @@
                   <button type="button">I can't come right now</button>
                   <button type="button">Thanks, noted</button>
                 </div>
+                <button type="button" class="askbtn" id="ask">Ask for their number</button>
               </div>
               <div class="scr s3 quiet">
                 <span class="done"></span>
                 <strong>Reply sent</strong>
                 <p>They never saw your number.</p>
+              </div>
+              <div class="scr s4 quiet">
+                <span class="moon"></span>
+                <strong>You asked for their number</strong>
+                <p>They can share it if they wish.</p>
+              </div>
+              <div class="scr s5 quiet">
+                <span class="done" id="gotIcon"></span>
+                <strong data-mine>They shared their number</strong>
+                <p data-mine2>Tap it to call: 07X XXX XXXX</p>
               </div>
             </div>
           </figure>
@@ -140,7 +170,7 @@
         <article class="tile wide up">
           <div>
             <h3>People can reach you without your number</h3>
-            <p>They scan, tap a reason and you know at once. Your number is never on the card, and never shown to them.</p>
+            <p>They scan, tap a reason and you are told. Your number is never on the card, and never shown to them.</p>
           </div>
           <div class="path" aria-hidden="true">
             <span>They scan</span><i></i><span class="hid"><b></b><b></b><b></b></span><i></i><span>You know</span>
@@ -154,22 +184,22 @@
         <article class="tile up">
           <div class="ask" aria-hidden="true"><i>Share</i><i>No thanks</i></div>
           <h3>Need to talk?</h3>
-          <p>You can ask for their number. They can say no.</p>
+          <p>You can ask for their number. The person who scanned can share it if they wish.</p>
         </article>
         <article class="tile up">
           <div class="who" aria-hidden="true"><i>You</i><i>+</i></div>
           <h3>A second person</h3>
-          <p>If you're busy, someone you trust can answer for you.</p>
+          <p>Add someone you trust, and they are told if you don't reply. It's optional, and you set it up yourself.</p>
         </article>
         <article class="tile up">
-          <div class="kinds" aria-hidden="true"><i>Car</i><i>Home</i><i>Pet</i><i>Bag</i></div>
-          <h3>Not only for cars</h3>
-          <p>Put one on your gate, your pet's collar or your bag.</p>
+          <div class="kinds" aria-hidden="true"><i>Car</i><i>Bag</i><i>Pet</i><i>Home</i><i>Anything</i></div>
+          <h3>The possibilities are endless</h3>
+          <p>Tag anything. You choose its name, and the reasons people can tap.</p>
         </article>
         <article class="tile long up">
           <div>
-            <h3>Help in an emergency</h3>
-            <p>After an accident, the person at your car can send a photo and reach you. If you don't answer in 5 minutes, the family contact you chose is told.</p>
+            <h3>Help in a car emergency</h3>
+            <p>After an accident, someone at your car can send a photo and reach you. If you add a family contact, they are told when you don't answer in 5 minutes. That part is optional.</p>
           </div>
           <ol class="line" aria-hidden="true">
             <li><b>Now</b>You are told</li>
@@ -186,29 +216,29 @@
     <div class="wrap">
       <div class="top">
         <h2 class="up">Made to stop spam.</h2>
-        <p class="up">Most of it works by itself. The rest is in your hands.</p>
+        <p class="up">What we do, and why. Most of it works by itself.</p>
       </div>
       <div class="two">
         <div class="sheet up">
           <h3>TagNote does this for you</h3>
           <ul>
-            <li><b>Two alerts for each scan</b>To send more, they have to scan the tag again.</li>
-            <li><b>A wait between alerts</b>You choose 3, 5 or 10 minutes.</li>
-            <li><b>Daily limits</b>For each person, each tag and each owner.</li>
-            <li><b>No links</b>Web links are taken out of every note.</li>
-            <li><b>Automatic pause</b>If many alerts go unanswered, your tag pauses itself.</li>
-            <li><b>Checked emergency reports</b>They need a phone number we check with a code, and a photo.</li>
+            <li><b>Two alerts for each scan</b>To send more, they have to scan the tag again. <span>Someone who has walked away can't keep sending alerts.</span></li>
+            <li><b>A wait between alerts</b>You choose 3, 5 or 10 minutes. <span>Nobody can make your phone ring again and again.</span></li>
+            <li><b>Daily limits</b>For each person, each tag and each owner. <span>Even a group of people can't flood you with alerts.</span></li>
+            <li><b>No links</b>Web links are taken out of every note. <span>Your tag can't be used to send you adverts or scams.</span></li>
+            <li><b>Automatic pause</b>If many alerts go unanswered, your tag pauses itself. <span>A prank stops even when you aren't looking at your phone.</span></li>
+            <li><b>Checked emergency reports</b>They need a photo, and a phone number we check with a code. <span>People think twice about a false report when they can be traced.</span></li>
           </ul>
         </div>
         <div class="sheet up">
           <h3>You decide the rest</h3>
           <ul>
-            <li><b>Block a person</b>They can't send alerts to that tag any more.</li>
-            <li><b>Mute for today</b>Alerts start again tomorrow.</li>
-            <li><b>Pause your tag</b>Turn it off for as long as you like.</li>
-            <li><b>Notes are off</b>People only tap reasons, unless you allow short notes.</li>
-            <li><b>Report misuse</b>It blocks that person and tells the TagNote team.</li>
-            <li><b>False emergency?</b>Mark it as false, and that person is blocked on every tag.</li>
+            <li><b>Block a person</b>They can't send alerts to that tag any more. <span>One troublemaker is stopped, and everyone else can still reach you.</span></li>
+            <li><b>Mute for today</b>Alerts start again tomorrow. <span>You get a quiet day, and you can't forget to turn it back on.</span></li>
+            <li><b>Pause your tag</b>Turn it off for as long as you like. <span>While it is off, nobody can send you anything.</span></li>
+            <li><b>Notes are off</b>People only tap reasons, unless you allow short notes. <span>Nobody can write you something rude.</span></li>
+            <li><b>Report misuse</b>It blocks that person and tells the TagNote team. <span>We learn how people misuse tags, so we can stop it.</span></li>
+            <li><b>False emergency?</b>Mark it as false, and that person is blocked on every tag. <span>They can't try the same thing on someone else.</span></li>
           </ul>
         </div>
       </div>
@@ -237,10 +267,6 @@
           <li><s>Keep it updated</s></li>
         </ul>
       </div>
-      <div class="pair">
-        <div class="up"><h3>They use their camera.</h3><p>The card opens a web page. No sign-in.</p></div>
-        <div class="up"><h3>You use your messages.</h3><p>Alerts arrive as an SMS. Tap the link and reply.</p></div>
-      </div>
     </div>
   </section>
 
@@ -263,8 +289,9 @@
           </fieldset>
           <label class="lab" for="text">Your text <span id="count"></span></label>
           <input id="text" maxlength="20" autocomplete="off" aria-describedby="err">
+          <div class="ideas" id="ideas"><button type="button">Need me to move?</button><button type="button">Found this?</button><button type="button">Found me?</button><button type="button">Looking for us?</button></div>
           <div id="err" aria-live="polite"></div>
-          <a class="btn full" href="#yours">See it on a car</a>
+          <a class="btn full" href="#yours">See it on your things</a>
         </form>
       </div>
     </div>
@@ -276,9 +303,11 @@
         <defs>
           <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#50616A"/><stop offset="1" stop-color="#1F282D"/></linearGradient>
           <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F4F2"/><stop offset="1" stop-color="#B9C0BC"/></linearGradient>
+          <linearGradient id="lug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E6A98"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient>
+          <linearGradient id="lap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9DEE0"/><stop offset="1" stop-color="#A2ABB0"/></linearGradient>
           <clipPath id="ws"><path d="M392 182Q600 158 808 182Q880 280 948 398Q600 372 252 398Q320 280 392 182Z"/></clipPath>
         </defs>
-        <rect x="-3000" y="640" width="7200" height="2600" fill="#B8C4BE"/>
+        <rect x="-3000" y="640" width="13000" height="2600" fill="#B8C4BE"/>
         <ellipse cx="600" cy="668" rx="500" ry="26" fill="#8FA097"/>
         <rect x="172" y="560" width="112" height="112" rx="26" fill="#1D2125"/>
         <rect x="916" y="560" width="112" height="112" rx="26" fill="#1D2125"/>
@@ -296,7 +325,6 @@
           <path d="M690 150L550 420H576L716 150Z" fill="#fff" opacity=".07"/>
         </g>
         <rect x="566" y="180" width="68" height="22" rx="9" fill="#0F1417"/>
-        <g id="carcard"></g>
         <path d="M590 398Q470 380 400 392M900 396Q780 372 690 386" fill="none" stroke="#0F1417" stroke-width="6" stroke-linecap="round"/>
         <path d="M222 410Q600 382 978 410Q930 470 906 500Q600 470 294 500Q270 470 222 410Z" fill="#fff" opacity=".5"/>
         <path d="M160 488Q240 470 330 508Q322 548 262 550Q176 548 160 488Z" fill="#F9FBFA" stroke="#8E9894" stroke-width="4"/>
@@ -307,9 +335,62 @@
         <path d="M412 532H788M418 549H782" stroke="#59636A" stroke-width="4"/>
         <rect x="512" y="582" width="176" height="40" rx="6" fill="#fff" stroke="#8E9894" stroke-width="2"/>
         <text x="600" y="611" text-anchor="middle" font-size="27" font-weight="700" fill="#14161A" font-family="Arial,sans-serif">CAB-1234</text>
+        <g id="luggage">
+          <ellipse cx="2100" cy="668" rx="230" ry="20" fill="#8FA097"/>
+          <path d="M2035 262V150Q2035 128 2057 128H2143Q2165 128 2165 150V262" fill="none" stroke="#59636A" stroke-width="13"/>
+          <rect x="1965" y="640" width="46" height="30" rx="12" fill="#1D2125"/><rect x="2189" y="640" width="46" height="30" rx="12" fill="#1D2125"/>
+          <rect x="1930" y="250" width="340" height="400" rx="46" fill="url(#lug)"/>
+          <path d="M2002 262V638M2064 262V638M2136 262V638M2198 262V638" stroke="#0B2036" stroke-opacity=".34" stroke-width="7" stroke-linecap="round"/>
+          <path d="M1945 300Q1948 268 1984 265" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+          <rect x="2050" y="242" width="100" height="20" rx="10" fill="#0F2238"/>
+          <path d="M2100 258Q2128 292 2130 322" fill="none" stroke="#C99A4B" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <g id="laptop">
+          <ellipse cx="3600" cy="672" rx="430" ry="18" fill="#8FA097"/>
+          <path d="M3262 545L3234 668M3938 545L3966 668" stroke="#8B6A46" stroke-width="22" stroke-linecap="round"/>
+          <rect x="3180" y="516" width="840" height="36" rx="14" fill="#B78B5E"/><rect x="3180" y="516" width="840" height="11" rx="5" fill="#D2A878"/>
+          <rect x="3368" y="196" width="464" height="306" rx="24" fill="url(#lap)"/>
+          <path d="M3392 206H3808" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+          <path d="M3328 500H3872L3858 514Q3852 518 3840 518H3360Q3348 518 3342 514Z" fill="#8E979C"/>
+          <path d="M3896 516V466Q3896 458 3904 458H3956Q3964 458 3964 466V492Q3964 516 3940 516Z" fill="#F3F1EC"/><path d="M3964 470Q3988 470 3988 484T3962 499" fill="none" stroke="#F3F1EC" stroke-width="9"/>
+        </g>
+        <g id="dog">
+          <ellipse cx="5100" cy="668" rx="230" ry="20" fill="#8FA097"/>
+          <path d="M5240 610Q5338 580 5318 486Q5312 462 5294 474Q5290 550 5218 566Z" fill="#B97A3E"/>
+          <path d="M5000 390Q4932 500 4946 620Q4948 660 4990 660H5210Q5252 660 5254 620Q5268 500 5200 390Z" fill="#D39A58"/>
+          <path d="M5046 420Q5020 560 5044 660H5156Q5180 560 5154 420Z" fill="#F4E3C8"/>
+          <path d="M4976 662Q4976 622 5016 622T5056 662ZM5144 662Q5144 622 5184 622T5224 662Z" fill="#F4E3C8"/>
+          <path d="M5008 176Q4934 170 4926 262Q4922 336 4968 344Q5000 338 5008 262Z" fill="#94592A"/><path d="M5192 176Q5266 170 5274 262Q5278 336 5232 344Q5200 338 5192 262Z" fill="#94592A"/>
+          <path d="M5100 148Q5214 148 5214 262Q5214 384 5100 384T4986 262Q4986 148 5100 148Z" fill="#D39A58"/>
+          <path d="M5100 152Q5128 206 5126 254Q5168 268 5162 318Q5152 376 5100 376T5038 318Q5032 268 5074 254Q5072 206 5100 152Z" fill="#F4E3C8"/>
+          <circle cx="5046" cy="244" r="15" fill="#1D2125"/><circle cx="5154" cy="244" r="15" fill="#1D2125"/><circle cx="5051" cy="239" r="5" fill="#fff"/><circle cx="5159" cy="239" r="5" fill="#fff"/>
+          <path d="M5074 282Q5100 268 5126 282Q5124 306 5100 310Q5076 306 5074 282Z" fill="#1D2125"/>
+          <path d="M5100 310V326M5070 326Q5086 344 5100 328Q5114 344 5130 326" fill="none" stroke="#1D2125" stroke-width="6" stroke-linecap="round"/>
+          <path d="M5016 384Q5100 432 5184 384L5190 408Q5100 460 5010 408Z" fill="#B42318"/><circle cx="5100" cy="438" r="11" fill="none" stroke="#C99A4B" stroke-width="6"/>
+        </g>
+        <g id="house">
+          <rect x="6130" y="60" width="940" height="592" fill="#F3EEE4"/><rect x="6130" y="60" width="940" height="26" fill="#D8CFBE"/>
+          <path d="M6090 60L6600 -150L7110 60Z" fill="#9B4F38"/><path d="M6090 60H7110V76H6090Z" fill="#7E3D2A"/>
+          <rect x="6236" y="186" width="250" height="466" rx="10" fill="#D8CFBE"/><rect x="6254" y="204" width="214" height="448" rx="6" fill="#0F5C46"/>
+          <path d="M6280 234H6442V400H6280ZM6280 432H6442V610H6280Z" fill="none" stroke="#0A4433" stroke-width="8"/><circle cx="6446" cy="428" r="11" fill="#E0B866"/>
+          <rect x="6750" y="196" width="230" height="210" rx="8" fill="#D8CFBE"/><rect x="6766" y="212" width="198" height="178" fill="url(#gl)"/><path d="M6865 212V390M6766 300H6964" stroke="#F3EEE4" stroke-width="9"/>
+          <path d="M6790 652Q6770 560 6800 520Q6830 480 6865 520Q6900 480 6930 520Q6960 560 6942 652Z" fill="#4E8A6D"/><path d="M6806 596H6926L6914 662H6818Z" fill="#B9704E"/>
+          <rect x="6200" y="646" width="322" height="26" rx="6" fill="#A8AFAA"/>
+        </g>
+        <g id="endless">
+          <ellipse cx="8200" cy="668" rx="420" ry="18" fill="#8FA097" opacity=".55"/>
+          <g transform="translate(7790 190)"><circle r="84" fill="#F6FAF7"/><circle cx="-18" cy="-16" r="24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A4B" stroke-width="13"/><path d="M0 2L40 42M24 26L38 12M36 38L48 26" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A4B" stroke-width="12"/></g>
+          <g transform="translate(7730 440)"><circle r="100" fill="#F6FAF7"/><circle cx="-42" cy="20" r="28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#1D2125" stroke-width="7"/><circle cx="42" cy="20" r="28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#1D2125" stroke-width="7"/><path d="M-42 20L-20 -20H24L0 20H-42M0 20L-24 -32M-36 -32H-14M42 20L20 -36H36" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B42318" stroke-width="7"/></g>
+          <g transform="translate(7960 585)"><circle r="66" fill="#F6FAF7"/><path d="M-16 -40H16V-26Q28 -18 28 -2V34Q28 42 20 42H-20Q-28 42 -28 34V-2Q-28 -18 -16 -26Z" fill="#3E6A98"/><rect x="-19" y="-48" width="38" height="13" rx="5" fill="#1E3A5F"/><rect x="-28" y="4" width="56" height="18" fill="#BCD7E6"/></g>
+          <g transform="translate(8610 190)"><circle r="84" fill="#F6FAF7"/><path d="M-50 -22Q-50 -30 -42 -30H-22L-14 -42H14L22 -30H42Q50 -30 50 -22V28Q50 36 42 36H-42Q-50 36 -50 28Z" fill="#2B2F36"/><circle cy="4" r="25" fill="#8E979C"/><circle cy="4" r="16" fill="#14161A"/><circle cx="-6" cy="-2" r="5" fill="#fff"/><rect x="28" y="-22" width="12" height="8" rx="3" fill="#F2C230"/></g>
+          <g transform="translate(8670 440)"><circle r="100" fill="#F6FAF7"/><path d="M-52 -14H52V48H-52Z" fill="#E6D8BD"/><path d="M-60 -48H60L52 -14H-52Z" fill="#B42318"/><path d="M-36 -48L-32 -14H-10L-12 -48ZM12 -48L10 -14H32L36 -48Z" fill="#fff"/><rect x="-40" y="0" width="34" height="48" fill="#0F5C46"/><rect x="6" y="2" width="36" height="28" fill="#50616A"/></g>
+          <g transform="translate(8440 585)"><circle r="66" fill="#F6FAF7"/><path d="M-40 4A40 40 0 0 1 40 4Q30 -6 20 4Q10 -6 0 4Q-10 -6 -20 4Q-30 -6 -40 4Z" fill="#6E1F2B"/><path d="M0 -36V-44M0 4V34Q0 44 10 44T20 34" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2F36" stroke-width="6"/></g>
+        </g>
+        <g id="carcard"></g>
       </svg>
       <div class="buy" id="buy">
-        <h2>That's your card.</h2>
+        <h2><span id="lead">Your card, </span><span id="spot">on your car</span>.</h2>
+        <p id="more-note" hidden>Keys, bikes, cameras, even a shop door. If people may need to reach you about it, you can tag it.</p>
         <p id="orderNote">Printed cards are coming soon. Until then, get your tag and print your QR yourself.</p>
         <a class="btn dark" id="order" href="/signup" data-app-path="/signup"><span id="orderText">Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
@@ -325,8 +406,12 @@
           <p>No. The person scanning uses their phone camera and a web page. You get an SMS and reply on a web page. If you like, you can add TagNote to your phone's home screen and get pop-up alerts too.</p>
         </details>
         <details>
+          <summary>What can I put a tag on?</summary>
+          <p>Your car, luggage, laptop, keys, gate, pet's collar, or anything else people may need to reach you about. The possibilities are endless: pick "Other", give the tag a name, and write your own reasons for people to tap.</p>
+        </details>
+        <details>
           <summary>Can they see my phone number?</summary>
-          <p>No. They only see the name you gave your tag and your reply. If you need to talk, you can ask for their number, and they can say no. If you then call them, they will see your number like in any normal call.</p>
+          <p>No. They only see the name you gave your tag and your reply. If you need to talk, you can ask for their number, and they can share it if they wish. If you then call them, they will see your number like in any normal call.</p>
         </details>
         <details>
           <summary>What if someone pranks me?</summary>
@@ -346,8 +431,8 @@
 
   <section class="end">
     <div class="glass">
-      <h2>Put one on your car.</h2>
-      <p>All you need is your phone number.</p>
+      <h2 class="roll" aria-label="Put one on your car, bag, dog, luggage, laptop, keys or home."><span aria-hidden="true">Put one on your</span><span class="win" aria-hidden="true" id="roll"><i>car</i></span></h2>
+      <p>Or on anything else. The possibilities are endless.</p>
       <a class="btn light" href="/signup" data-app-path="/signup"><span>Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
@@ -373,6 +458,7 @@
 <script src="js/card.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/demo.js"></script>
+<script src="js/words.js"></script>
 <script src="js/scroll.js"></script>
 </body>
 </html>

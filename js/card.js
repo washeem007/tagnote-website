@@ -14,11 +14,8 @@
   const LAYS = {
     below: ["Below", 240, 320],
     right: ["Right", 380, 214],
-    left: ["Left", 380, 214],
-    round: ["Round", 300, 300]
+    left: ["Left", 380, 214]
   };
-  const CX = 352;
-  const CY = 346;
 
   const esc = (s) => s.replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   const bad = (t) => (t.match(/\d/g) || []).length >= 7;
@@ -56,32 +53,23 @@
     const [, w, h] = LAYS[state.l];
     const t = state.t.trim();
     let b;
-    if (state.l === "round") {
-      b =
-        `<circle class="cbg" cx="150" cy="150" r="150"/><circle cx="150" cy="150" r="149" fill="none" stroke="#14161A" stroke-opacity=".12"/>` +
-        txt(150, 64, fit(t, 24, 188), 700, t) +
-        qr(74, 80, 152) +
-        txt(150, 257, 13, 500, "Scan to send a note") +
-        txt(150, 277, 12, 700, "TagNote");
+    b = `<rect class="cbg" width="${w}" height="${h}" rx="20"/><rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="19.5" fill="none" stroke="#14161A" stroke-opacity=".12"/>`;
+    if (state.l === "below") {
+      b +=
+        txt(120, 45, fit(t, 24, 204), 700, t) +
+        qr(24, 64, 192) +
+        txt(120, 281, 14, 500, "Scan to send me a note") +
+        txt(120, 303, 12, 700, "TagNote");
     } else {
-      b = `<rect class="cbg" width="${w}" height="${h}" rx="20"/><rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="19.5" fill="none" stroke="#14161A" stroke-opacity=".12"/>`;
-      if (state.l === "below") {
-        b +=
-          txt(120, 45, fit(t, 24, 204), 700, t) +
-          qr(24, 64, 192) +
-          txt(120, 281, 14, 500, "Scan to send me a note") +
-          txt(120, 303, 12, 700, "TagNote");
-      } else {
-        const q = state.l === "right" ? 188 : 18;
-        const x = state.l === "right" ? 20 : 212;
-        const L = lines(t);
-        const f = Math.min(27, ...L.map((l) => fit(l, 27, 148)));
-        b +=
-          qr(q, 20, 174) +
-          L.map((l, i) => txt(x, 24 + f * 0.8 + i * f * 1.12, f, 700, l, "start")).join("") +
-          txt(x, 172, 13, 500, "Scan to send a note", "start") +
-          txt(x, 192, 12, 700, "TagNote", "start");
-      }
+      const q = state.l === "right" ? 188 : 18;
+      const x = state.l === "right" ? 20 : 212;
+      const L = lines(t);
+      const f = Math.min(27, ...L.map((l) => fit(l, 27, 148)));
+      b +=
+        qr(q, 20, 174) +
+        L.map((l, i) => txt(x, 24 + f * 0.8 + i * f * 1.12, f, 700, l, "start")).join("") +
+        txt(x, 172, 13, 500, "Scan to send a note", "start") +
+        txt(x, 192, 12, 700, "TagNote", "start");
     }
     return `<svg class="cardsvg" viewBox="0 0 ${w} ${h}" ${attr} role="img" aria-label="${esc(labelFor(state))}">${b}</svg>`;
   }
@@ -98,11 +86,11 @@
     const carCard = document.getElementById("carcard");
     if (carCard) {
       const [, w, h] = LAYS[state.l];
-      const k = state.l === "below" ? 0.21 : 0.2;
-      carCard.innerHTML = card(
-        state,
-        `x="${CX - (w * k) / 2}" y="${CY - (h * k) / 2}" width="${w * k}" height="${h * k}"`
-      ).replace('class="cardsvg"', 'overflow="visible"');
+      // Drawn around 0,0. js/scroll.js puts it on the car, the luggage and so on.
+      carCard.innerHTML = card(state, `x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}"`).replace(
+        'class="cardsvg"',
+        'overflow="visible"'
+      );
     }
     const count = document.getElementById("count");
     if (count) {
@@ -122,5 +110,5 @@
   }
 
   window.TAGNOTE = window.TAGNOTE || {};
-  window.TAGNOTE.card = { COLS, LAYS, CX, CY, bad, card, draw, tint };
+  window.TAGNOTE.card = { COLS, LAYS, bad, card, draw, tint };
 })();

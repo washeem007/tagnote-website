@@ -25,7 +25,7 @@ The live files are the design. `design/prototype.html` is the first version, kep
 Visitors design a card here with a live preview. It runs only in their browser. `ORDERS_OPEN` in `js/config.js` decides what the button under the car does: `false` shows "Get your tag", `true` shows "Order now" and opens the app at `/card` with the chosen design in the link. Do not set it to `true` until washeem says ordering is open. This website never saves orders and never makes a real QR.
 
 ## The "Try it" demo
-`js/demo.js` only changes the two example phones. It sends nothing. Its reasons and replies must match the app's real ones for a car tag.
+`js/demo.js` only changes the two example phones. It sends nothing. Its reasons and replies must match the app's real ones for car, bag, pet and home tags.
 
 ## Rules
 1. No backend, database, login, or calls to the app. Only links to it. The designer may remember a design in the visitor's own browser, nothing else.
@@ -47,7 +47,9 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - An owner can ask for the scanner's number. The scanner can say no. Never write "we never ask for their number".
 - Owners can add a second contact and an emergency contact, who must agree. Pop-up alerts work as well as SMS.
 - Spam protection that is real and can be named: two alerts for each scan, a wait between alerts (owner picks 3, 5 or 10 minutes), daily limits for each person, tag and owner, links removed from notes, notes off by default, automatic pause after many unanswered alerts, block, mute, pause, report. Do not publish the exact daily limits or how many unanswered alerts pause a tag, because that helps people who misuse it.
-- Tags can be for a car, home, pet, bag or something else.
+- Tags can be for a car, home, pet, bag or something else. Write for all of them, not only cars. Owners can change the reasons people tap. The app has the same four fixed replies for every kind of tag (see above). The demo already shows better replies for bags, pets and homes, so **the app must get those replies before this website is published**. Never say owners can write their own replies until the app allows it.
+- The second contact and the family contact are optional, and the owner sets them up.
+- The website offers three card shapes (QR below, right, left). The round one was removed at washeem's request.
 - Do not publish this website until real SMS works. Prices stay off it until washeem says so.
 - Owners sign in with a phone number and an SMS code. No password.
 - Owners can pause a tag, mute alerts, block a person and report misuse.
