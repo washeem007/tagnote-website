@@ -1,3 +1,4 @@
+// Movement that follows the scroll. With "reduce motion" on, everything simply stands in place.
 (() => {
   const $ = (id) => document.getElementById(id);
   const car = $("car");
@@ -37,61 +38,37 @@
     .map((w) => `<span>${w}</span>`)
     .join(" ");
   const words = [...say.children];
-  const hero = $("top");
-  const story = $("how");
-  const scene = story.querySelector(".scene");
-  const ts = [...story.querySelectorAll(".t")];
-  const yours = $("yours");
   const skip = $("skip");
   const cuts = [...skip.querySelectorAll("s")];
-  const slide = $("slide");
+  const yours = $("yours");
+  const stage = $("stage");
+  const top = $("top");
   const prog = (e) => {
     const r = e.getBoundingClientRect();
-    return clamp((56 - r.top) / (r.height - innerHeight + 56));
+    return clamp(-r.top / (r.height - innerHeight));
   };
 
   let due = 0;
   const frame = () => {
     due = 0;
-    const h = prog(hero);
-    const e = ease(h);
-    $("heroCard").style.transform = `translateY(${mix(0, -innerHeight * 0.36, e)}px) rotateX(${mix(38, 0, e)}deg) rotateZ(${mix(-9, 0, e)}deg) scale(${mix(1, 1.22, e)})`;
-    $("heroText").style.opacity = clamp(1 - h * 2.6);
-    $("heroText").style.transform = `translateY(${-h * 110}px)`;
-    $("heroText").style.visibility = h > 0.42 ? "hidden" : "";
+    // The hero card turns to face you as you scroll.
+    const h = clamp(scrollY / Math.max(1, top.offsetHeight));
+    stage.style.setProperty("--p", h.toFixed(3));
 
+    // The words light up one after the other.
     const r = say.getBoundingClientRect();
-    const sp = clamp((innerHeight * 0.82 - r.top) / (innerHeight * 0.45 + r.height * 0.6));
+    const lit = clamp((innerHeight * 0.82 - r.top) / (innerHeight * 0.45 + r.height * 0.6));
     words.forEach((w, i) => {
-      w.style.opacity = mix(0.16, 1, clamp(sp * words.length * 1.1 - i));
+      w.style.opacity = mix(0.16, 1, clamp(lit * words.length * 1.1 - i));
     });
 
+    // The chores nobody has to do are crossed out one by one.
     const k = skip.getBoundingClientRect();
     const cut = clamp((innerHeight * 0.8 - k.top) / (innerHeight * 0.45));
     cuts.forEach((x, i) => x.style.setProperty("--cut", clamp(cut * cuts.length - i)));
 
-    // The two rows of reasons slide past each other as you scroll.
-    const b = slide.getBoundingClientRect();
-    const across = clamp((innerHeight - b.top) / (innerHeight + b.height));
-    [...slide.children].forEach((row, i) => {
-      const spare = row.offsetWidth - innerWidth;
-      const travel = Math.max(spare + 40, innerWidth * 0.16);
-      const start = spare > 0 ? 20 : (innerWidth - row.offsetWidth + travel) / 2;
-      row.style.transform = `translateX(${start - travel * (i ? 1 - across : across)}px)`;
-    });
-
-    const s = Math.min(3, 1 + Math.floor(prog(story) * 3));
-    if (scene.dataset.s != s || !scene.dataset.go) {
-      scene.dataset.s = s;
-      scene.dataset.go = 1;
-      ts.forEach((t, i) => {
-        t.classList.toggle("on", i === s - 1);
-        t.classList.toggle("gone", i < s - 1);
-      });
-    }
-
     const y = prog(yours);
-    place(ease(clamp((y - 0.08) / 0.62)));
+    place(ease(clamp((y - 0.05) / 0.65)));
     $("buy").classList.toggle("off", y < 0.62);
   };
 

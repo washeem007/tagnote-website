@@ -10,38 +10,51 @@ The public marketing website, planned for `https://tagnote.lk`. It explains TagN
 | Folder | What it is | Address |
 |---|---|---|
 | `TagNote-Website` (this one) | Public marketing website | planned `https://tagnote.lk` |
-| `TagNote-System` | The app: login, tags, scanning, alerts, admin | now `https://129-212-232-232.sslip.io`, planned `https://app.tagnote.lk` |
+| `TagNote-System` | The app: login, tags, scanning, alerts, admin | `https://app.tagnote.lk` |
 
 They are separate Git repos connected **only by links**. Never edit `TagNote-System` from here.
 
 ## The design to follow
-`design/prototype.html` is the original look and movement. The live files are newer, so where they differ, follow the live files. Open it in a browser and scroll it before you change anything. Do not edit it.
+The live files are the design. `design/prototype.html` is the first version, kept only for reference. Do not edit it.
+
+- A floating glass bar at the top (`.bar`), never a full-width bar.
+- Deep emerald sections with soft light behind glass panels, and warm paper sections between them.
+- Few words. One idea per section. Every phone number, plate and QR on the page is an example.
 
 ## The card designer
-Visitors design a card here with a live preview. It runs only in their browser. "Order now" will later open the app with the chosen design in the link. The app checks the design again, makes the real QR and saves the order. This website never saves orders and never makes a real QR.
+Visitors design a card here with a live preview. It runs only in their browser. `ORDERS_OPEN` in `js/config.js` decides what the button under the car does: `false` shows "Get your tag", `true` shows "Order now" and opens the app at `/card` with the chosen design in the link. Do not set it to `true` until washeem says ordering is open. This website never saves orders and never makes a real QR.
+
+## The "Try it" demo
+`js/demo.js` only changes the two example phones. It sends nothing. Its reasons and replies must match the app's real ones for a car tag.
 
 ## Rules
 1. No backend, database, login, or calls to the app. Only links to it. The designer may remember a design in the visitor's own browser, nothing else.
-2. The app address lives in one place: `js/config.js`. Never write it anywhere else in the site.
+2. The app address lives in `js/config.js`, and in `_redirects`, which can't read it. Never write it anywhere else in the site. Links into the app use `data-app-path`, and `js/links.js` fills them in.
 3. Plain HTML, CSS and vanilla JS. No framework, build step, trackers, cookies, or external fonts and scripts.
 4. Be honest: no invented customer numbers, reviews, logos, prices, delivery times or awards.
 5. Never put keys, passwords or real phone numbers in any file.
 6. Commit locally, but never push unless the user tells you to.
 
 ## App pages to link to
-- `/signup`: get a tag, or sign in (same page for both)
+- `/signup`: get a tag, or sign in (same page for both). People who are already signed in go straight to their tags.
+- `/card?colour=<colour>&layout=<layout>&words=<words>&from=website`: order a card with the chosen design (only when `ORDERS_OPEN` is `true`)
 
 ## Facts you can use
 - **Nobody needs an app, on either side. This is the main selling point.** The scanner uses the phone camera and a web page. The owner gets an SMS and uses a web page.
-- Ready reasons: Blocking access, Lights left on, Window or door open, Possible damage, Being towed or clamped, Urgent - child or pet inside, Other. Replies: Coming in 2 mins, Coming in 10 mins, I can't come right now, Thanks, noted.
+- Ready reasons for a car: Blocking access, Lights left on, Window or door open, Being towed or clamped, Urgent - child or pet inside, Other. Replies: Coming in 2 mins, Coming in 10 mins, I can't come right now, Thanks, noted.
 - Written notes (up to 200 characters) are off unless the owner turns them on.
-- TagNote has no photos, voice notes or location sharing. Never mention them as features.
+- Emergency reports (car tags only) need a checked phone number and a photo of the car. Location is optional. The owner is told at 0, 2 and 4 minutes, and the family contact at 5 minutes if the owner has not answered. Normal alerts have no photos, voice notes or location.
+- An owner can ask for the scanner's number. The scanner can say no. Never write "we never ask for their number".
+- Owners can add a second contact and an emergency contact, who must agree. Pop-up alerts work as well as SMS.
+- Spam protection that is real and can be named: two alerts for each scan, a wait between alerts (owner picks 3, 5 or 10 minutes), daily limits for each person, tag and owner, links removed from notes, notes off by default, automatic pause after many unanswered alerts, block, mute, pause, report. Do not publish the exact daily limits or how many unanswered alerts pause a tag, because that helps people who misuse it.
+- Tags can be for a car, home, pet, bag or something else.
+- Do not publish this website until real SMS works. Prices stay off it until washeem says so.
 - Owners sign in with a phone number and an SMS code. No password.
 - Owners can pause a tag, mute alerts, block a person and report misuse.
 - Alerts are deleted after 90 days. Owners can delete their account in the app.
 - Data is stored on a server in Singapore.
 - For people who scan, the app keeps technical data such as the IP address and sets a cookie, to stop spam.
-- The designer preview is live on this site. Ordering is not open yet: "Order now" must say so honestly.
+- Ordering is not open yet, so the site must say so honestly.
 - The QR in the preview is a sample. Never put a web address in it.
 
 ## Design

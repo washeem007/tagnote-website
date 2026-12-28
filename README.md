@@ -6,21 +6,24 @@ Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no externa
 
 ## Files
 
-- `index.html` — Main landing page, scroll story, live card designer, car windscreen preview, and FAQ.
-- `privacy.html` — Draft privacy notice.
-- `404.html` — Not-found page.
-- `favicon.svg` — Site icon.
-- `css/site.css` — All styles, including responsive layout and `prefers-reduced-motion` support.
-- `js/config.js` — Single place holding `window.TAGNOTE.APP_URL`.
-- `js/card.js` — Card palette, layout definitions, phone-number check, and SVG card renderer.
-- `js/designer.js` — App link wiring, live card designer controls, `localStorage` persistence, and order message.
-- `js/sides.js` — "What they see / What you see" switch.
-- `js/scroll.js` — Scroll-driven movement, sticky scene progression, and reduced-motion fallback.
-- `design/prototype.html` — Original design prototype (reference only; do not edit).
+- `index.html`: the main page (hero, "Try it" demo, features, spam and privacy, no app, card designer, car, questions)
+- `privacy.html`, `terms.html`: drafts, to be checked by a lawyer before customers join
+- `404.html`: not-found page
+- `css/site.css`: all styles
+- `js/config.js`: the app address, and whether ordering is open
+- `js/links.js`: fills in every link into the app
+- `js/card.js`: draws the card
+- `js/designer.js`: the card designer
+- `js/demo.js`: the "Try it" demo
+- `js/scroll.js`: movement that follows the scroll
+- `og.png`: the picture shown when the link is shared
+- `_headers`, `_redirects`: security headers and short links, read by Cloudflare
+- `robots.txt`, `sitemap.xml`: for search engines
+- `design/prototype.html`: the first design (reference only, do not edit)
 
-## Configuration
+## Settings
 
-Update `APP_URL` in `js/config.js` whenever the TagNote app address changes. Do not write the app URL anywhere else in the site.
+Change `APP_URL` or `ORDERS_OPEN` in `js/config.js`. If the app address changes, change `_redirects` too.
 
 ## Preview locally
 
@@ -34,5 +37,6 @@ Then visit `http://localhost:8000`.
 
 ## Notes
 
-- The QR code in the card preview is a sample and contains no web address.
-- Ordering is not open yet; clicking **Order now** shows "Ordering opens soon."
+- Every QR code, number plate and phone screen on the page is an example.
+- `support@tagnote.lk` must work before this website is published.
+- Do not publish before real SMS works, because people sign in with an SMS code.

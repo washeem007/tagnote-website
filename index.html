@@ -3,78 +3,224 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TagNote — Let people reach you, not your number</title>
-<meta name="description" content="A QR card for your windscreen. Anyone can scan it to tell you something. Your number stays private, and nobody needs an app.">
+<title>TagNote: let people reach you, not your number</title>
+<meta name="description" content="A QR tag for your car. Anyone can scan it to reach you. Your number stays private, and nobody needs an app.">
 <meta name="theme-color" content="#FAF8F5">
+<link rel="canonical" href="https://tagnote.lk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TagNote">
+<meta property="og:url" content="https://tagnote.lk/">
+<meta property="og:title" content="Let people reach you, not your number">
+<meta property="og:description" content="A QR tag for your car. Anyone can scan it to reach you, and your number stays private.">
+<meta property="og:image" content="https://tagnote.lk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A TagNote card behind glass, with the words Let people reach you, not your number">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top">TagNote</a>
-    <a class="nav-link" href="#how">How it works</a>
-    <a class="nav-link" href="#questions">Questions</a>
-    <a class="signin" data-app-path="/signup">Sign in</a>
-    <a class="btn" href="#design">Design your card</a>
+<a class="skiplink" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main">
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="14" y="2" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="2" y="14" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="14.5" y="14.5" width="7" height="7" rx="2" fill="#0F5C46"/></svg><span>TagNote</span></a>
+  <div class="links">
+    <a href="#try">How it works</a>
+    <a href="#more">Features</a>
+    <a href="#safety">Safety</a>
+    <a href="#design">Your card</a>
+    <a href="#questions">Questions</a>
   </div>
+  <a class="signin" href="/signup" data-app-path="/signup">Sign in</a>
+  <a class="btn dark" href="/signup" data-app-path="/signup"><span>Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </nav>
 
 <header class="hero" id="top">
-  <div class="pin">
-    <div id="heroText">
+  <div class="wrap">
+    <div class="intro">
       <h1>Let people reach you, not your number</h1>
-      <p>A QR card for your windscreen. Anyone can scan it to tell you something. Your number stays private, and nobody needs an app.</p>
+      <p>A small QR tag for your car. Anyone can scan it and tell you what's wrong. Your number stays private.</p>
       <div class="cta">
-        <a class="btn" href="#design">Design your card</a>
-        <a class="btn alt" href="#how">See how it works</a>
+        <a class="btn light" href="/signup" data-app-path="/signup"><span>Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn clear" href="#try">Try it here</a>
       </div>
+      <ul class="facts">
+        <li>No app needed</li>
+        <li>No password</li>
+        <li>Works with any phone camera</li>
+      </ul>
     </div>
-    <div class="stage"><div class="c" id="heroCard" data-card></div></div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="pane"><div class="c" data-card></div></div>
+      <div class="chip in"><i class="dot"></i><div><b>Blocking access</b><small>WP CAB-1234, just now</small></div></div>
+      <div class="chip out"><i class="tick"></i><div><b>Coming in 2 mins</b><small>Your reply, sent</small></div></div>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="say">
     <div class="wrap">
       <p id="say">A number on your windscreen is there for everyone to copy. A TagNote card lets them reach you, and nothing more.</p>
     </div>
   </section>
 
-  <section class="story" id="how">
-    <div class="pin wrap">
-      <div class="texts">
-        <div class="t on">
-          <h2>Stick it inside your windscreen.</h2>
-          <p>One small card. Nothing to charge, nothing to install.</p>
+  <section class="try" id="try">
+    <div class="wrap">
+      <div class="top">
+        <h2>Try it. Tap a reason.</h2>
+        <p id="hint" aria-live="polite">You're standing next to a parked car, and you've just scanned its tag.</p>
+      </div>
+      <div class="demo" id="demo" data-step="1" data-show="them">
+        <div class="flow">
+          <figure class="them">
+            <figcaption>Person at the car</figcaption>
+            <div class="ph">
+              <div class="scr s1">
+                <small>WP CAB-1234</small>
+                <strong>What's happening?</strong>
+                <div id="reasons">
+                  <button type="button">Blocking access</button>
+                  <button type="button">Lights left on</button>
+                  <button type="button">Window or door open</button>
+                  <button type="button">Being towed or clamped</button>
+                  <button type="button" class="red">Child or pet inside</button>
+                </div>
+              </div>
+              <div class="scr s2">
+                <small>WP CAB-1234</small>
+                <strong>The owner has been told</strong>
+                <p class="said">You said: <span data-reason>Blocking access</span></p>
+                <p class="wait"><i></i><i></i><i></i><span>Waiting for a reply</span></p>
+              </div>
+              <div class="scr s3">
+                <small>WP CAB-1234</small>
+                <strong>The owner replied</strong>
+                <p class="said">You said: <span data-reason>Blocking access</span></p>
+                <p class="ok" data-reply>Coming in 2 mins</p>
+                <p class="num">Owner's number <b></b></p>
+              </div>
+            </div>
+          </figure>
+          <figure class="you">
+            <figcaption>You, the owner</figcaption>
+            <div class="ph">
+              <div class="scr s1 quiet">
+                <span class="moon"></span>
+                <strong>All quiet</strong>
+                <p>Your car is fine.</p>
+              </div>
+              <div class="scr s2">
+                <div class="note"><small>TagNote, now</small><b data-reason>Blocking access</b><span>WP CAB-1234</span></div>
+                <strong>Reply in one tap</strong>
+                <div id="replies">
+                  <button type="button">Coming in 2 mins</button>
+                  <button type="button">Coming in 10 mins</button>
+                  <button type="button">I can't come right now</button>
+                  <button type="button">Thanks, noted</button>
+                </div>
+              </div>
+              <div class="scr s3 quiet">
+                <span class="done"></span>
+                <strong>Reply sent</strong>
+                <p>They never saw your number.</p>
+              </div>
+            </div>
+          </figure>
         </div>
-        <div class="t">
-          <h2>They scan and tap a reason.</h2>
-          <p>Any phone camera works. No app and no sign-in for them.</p>
+        <button type="button" class="again" id="again">Try another one</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="more" id="more">
+    <div class="wrap">
+      <h2 class="up">What your tag does for you.</h2>
+      <div class="tiles">
+        <article class="tile wide up">
+          <div>
+            <h3>People can reach you without your number</h3>
+            <p>They scan, tap a reason and you know at once. Your number is never on the card, and never shown to them.</p>
+          </div>
+          <div class="path" aria-hidden="true">
+            <span>They scan</span><i></i><span class="hid"><b></b><b></b><b></b></span><i></i><span>You know</span>
+          </div>
+        </article>
+        <article class="tile up">
+          <div class="bub" aria-hidden="true"><i>Coming in 2 mins</i></div>
+          <h3>Reply in one tap</h3>
+          <p>Pick a ready answer. They see it on the same page.</p>
+        </article>
+        <article class="tile up">
+          <div class="ask" aria-hidden="true"><i>Share</i><i>No thanks</i></div>
+          <h3>Need to talk?</h3>
+          <p>You can ask for their number. They can say no.</p>
+        </article>
+        <article class="tile up">
+          <div class="who" aria-hidden="true"><i>You</i><i>+</i></div>
+          <h3>A second person</h3>
+          <p>If you're busy, someone you trust can answer for you.</p>
+        </article>
+        <article class="tile up">
+          <div class="kinds" aria-hidden="true"><i>Car</i><i>Home</i><i>Pet</i><i>Bag</i></div>
+          <h3>Not only for cars</h3>
+          <p>Put one on your gate, your pet's collar or your bag.</p>
+        </article>
+        <article class="tile long up">
+          <div>
+            <h3>Help in an emergency</h3>
+            <p>After an accident, the person at your car can send a photo and reach you. If you don't answer in 5 minutes, the family contact you chose is told.</p>
+          </div>
+          <ol class="line" aria-hidden="true">
+            <li><b>Now</b>You are told</li>
+            <li><b>2 min</b>You are told again</li>
+            <li><b>4 min</b>One more try</li>
+            <li class="fam"><b>5 min</b>Your family is told</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="guard" id="safety">
+    <div class="wrap">
+      <div class="top">
+        <h2 class="up">Made to stop spam.</h2>
+        <p class="up">Most of it works by itself. The rest is in your hands.</p>
+      </div>
+      <div class="two">
+        <div class="sheet up">
+          <h3>TagNote does this for you</h3>
+          <ul>
+            <li><b>Two alerts for each scan</b>To send more, they have to scan the tag again.</li>
+            <li><b>A wait between alerts</b>You choose 3, 5 or 10 minutes.</li>
+            <li><b>Daily limits</b>For each person, each tag and each owner.</li>
+            <li><b>No links</b>Web links are taken out of every note.</li>
+            <li><b>Automatic pause</b>If many alerts go unanswered, your tag pauses itself.</li>
+            <li><b>Checked emergency reports</b>They need a phone number we check with a code, and a photo.</li>
+          </ul>
         </div>
-        <div class="t">
-          <h2>You reply in one tap.</h2>
-          <p>You get an SMS. They see your answer on the same page, never your number.</p>
+        <div class="sheet up">
+          <h3>You decide the rest</h3>
+          <ul>
+            <li><b>Block a person</b>They can't send alerts to that tag any more.</li>
+            <li><b>Mute for today</b>Alerts start again tomorrow.</li>
+            <li><b>Pause your tag</b>Turn it off for as long as you like.</li>
+            <li><b>Notes are off</b>People only tap reasons, unless you allow short notes.</li>
+            <li><b>Report misuse</b>It blocks that person and tells the TagNote team.</li>
+            <li><b>False emergency?</b>Mark it as false, and that person is blocked on every tag.</li>
+          </ul>
         </div>
       </div>
-      <div class="scene" data-s="3" aria-hidden="true">
-        <div class="c" data-card></div>
-        <div class="ph a">
-          <small>Person at your car</small>
-          <strong>What's happening?</strong>
-          <i class="pick">Blocking access</i>
-          <i>Lights left on</i>
-          <i>Window or door open</i>
-          <div class="ok">Owner says: Coming in 2 mins</div>
-        </div>
-        <div class="ph b">
-          <small>You</small>
-          <strong>Your car is blocking someone</strong>
-          <i class="pick">Coming in 2 mins</i>
-          <i>Coming in 10 mins</i>
-          <i>I can't come right now</i>
-        </div>
+      <div class="priv up" id="privacy">
+        <h2>How we protect your privacy</h2>
+        <ul>
+          <li>Your number is never shown to people who scan.</li>
+          <li>Alerts are deleted after 90 days.</li>
+          <li>We never sell your information.</li>
+          <li>You can delete your account at any time.</li>
+        </ul>
+        <a href="privacy.html">Read the privacy note<svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
@@ -98,39 +244,11 @@
     </div>
   </section>
 
-  <section class="taps">
-    <div class="wrap">
-      <h2 class="up">Most things take one tap.</h2>
-      <p class="up">They pick from a short list, so there's nothing to type. Want more detail? Turn on short notes for your tag.</p>
-    </div>
-    <div class="slide" id="slide">
-      <ul><li>Blocking access</li><li>Lights left on</li><li>Window or door open</li></ul>
-      <ul><li>Possible damage</li><li>Being towed or clamped</li><li class="red">Child or pet inside</li></ul>
-    </div>
-  </section>
-
-  <section class="sides">
-    <div class="wrap">
-      <div>
-        <h2>Same alert, two screens.</h2>
-        <div class="flip" role="group" aria-label="Choose a screen">
-          <button type="button" data-side="them" aria-pressed="true">What they see</button>
-          <button type="button" data-side="you" aria-pressed="false">What you see</button>
-        </div>
-        <p id="sideText" aria-live="polite">They see the name you gave your tag, and your reply. Your phone number is never on the page.</p>
-      </div>
-      <div class="view" id="view" data-side="them" aria-hidden="true">
-        <div class="ph them"><small>Person at your car</small><strong>Silver Aqua</strong><i>You said: Blocking access</i><div class="ok">Owner says: Coming in 2 mins</div><div class="row">Number <b></b></div></div>
-        <div class="ph you"><small>You</small><strong>Blocking access</strong><i>Silver Aqua, 2 min ago</i><i>&ldquo;Grey van behind you&rdquo;</i><i class="pick">Coming in 2 mins</i><div class="row">Their number <span>Never asked</span></div></div>
-      </div>
-    </div>
-  </section>
-
   <section class="maker" id="design">
     <div class="wrap">
       <div class="top">
         <h2>Make it yours.</h2>
-        <p>Change anything. The card updates as you go.</p>
+        <p>Pick a colour, a shape and your own words.</p>
       </div>
       <div class="desk">
         <div class="table" id="table"><div class="c" id="live" data-card></div></div>
@@ -192,71 +310,69 @@
       </svg>
       <div class="buy" id="buy">
         <h2>That's your card.</h2>
-        <p>On the glass, ready to be scanned.</p>
-        <button class="btn" id="order" type="button">Order now</button>
-        <p id="msg" aria-live="polite"></p>
+        <p id="orderNote">Printed cards are coming soon. Until then, get your tag and print your QR yourself.</p>
+        <a class="btn dark" id="order" href="/signup" data-app-path="/signup"><span id="orderText">Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-    </div>
-  </section>
-
-  <section class="why">
-    <div class="wrap">
-      <h2 class="up">You stay in control.</h2>
-      <ul>
-        <li class="up">
-          <h3>Notes are your choice</h3>
-          <p>Keep alerts to one tap, or allow short written notes.</p>
-        </li>
-        <li class="up">
-          <h3>Quiet when you want</h3>
-          <p>Mute alerts for today or pause your tag.</p>
-        </li>
-        <li class="up">
-          <h3>Hard to abuse</h3>
-          <p>Limits stop repeat alerts, and you can block a person.</p>
-        </li>
-      </ul>
     </div>
   </section>
 
   <section class="qs" id="questions">
     <div class="wrap">
       <h2 class="up">Questions</h2>
-      <details>
-        <summary>Does anyone need an app?</summary>
-        <p>No. The person scanning uses their phone camera and a web page. You get an SMS, and manage your tags on a web page. You sign in with your phone number and a code we text you.</p>
-      </details>
-      <details>
-        <summary>What if someone pranks me?</summary>
-        <p>You can ignore it, mute alerts for the day, block that person or report it. If several alerts go unanswered, your tag pauses itself.</p>
-      </details>
-      <details>
-        <summary>What data do you keep?</summary>
-        <p>Your phone number, tag names, alerts and replies. Alerts are deleted after 90 days, and you can delete your account at any time.</p>
-      </details>
+      <div>
+        <details>
+          <summary>Does anyone need an app?</summary>
+          <p>No. The person scanning uses their phone camera and a web page. You get an SMS and reply on a web page. If you like, you can add TagNote to your phone's home screen and get pop-up alerts too.</p>
+        </details>
+        <details>
+          <summary>Can they see my phone number?</summary>
+          <p>No. They only see the name you gave your tag and your reply. If you need to talk, you can ask for their number, and they can say no. If you then call them, they will see your number like in any normal call.</p>
+        </details>
+        <details>
+          <summary>What if someone pranks me?</summary>
+          <p>You can ignore it, mute your tag for the day, block that person or report it. There is a limit on how many alerts one person can send. If several alerts go unanswered, your tag pauses itself.</p>
+        </details>
+        <details>
+          <summary>How do I sign in?</summary>
+          <p>With your Sri Lankan mobile number and a 6-digit code we text you. There is no password. It works the same way if you're new.</p>
+        </details>
+        <details>
+          <summary>What do you keep about me?</summary>
+          <p>Your phone number, your tags, your alerts and your replies. Alerts are deleted after 90 days, and you can delete your account at any time. The <a href="privacy.html">privacy note</a> has the full list.</p>
+        </details>
+      </div>
     </div>
   </section>
 
   <section class="end">
-    <h2>Put one on your car.</h2>
-    <a class="btn" href="#design">Design your card</a>
+    <div class="glass">
+      <h2>Put one on your car.</h2>
+      <p>All you need is your phone number.</p>
+      <a class="btn light" href="/signup" data-app-path="/signup"><span>Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="foot-meta">
-      <span>TagNote, Sri Lanka</span>
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="14" y="2" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="2" y="14" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="14.5" y="14.5" width="7" height="7" rx="2" fill="#0F5C46"/></svg><span>TagNote</span></a>
+    <div class="foot-links">
+      <a href="#try">How it works</a>
+      <a href="#design">Your card</a>
+      <a href="#questions">Questions</a>
       <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="/signup" data-app-path="/signup">Sign in</a>
     </div>
-    <span>Sample QR shown. Ordering opens soon.</span>
+    <p>Made in Sri Lanka. The QR codes on this page are samples.</p>
   </div>
 </footer>
 
 <script src="js/config.js"></script>
+<script src="js/links.js"></script>
 <script src="js/card.js"></script>
 <script src="js/designer.js"></script>
-<script src="js/sides.js"></script>
+<script src="js/demo.js"></script>
 <script src="js/scroll.js"></script>
 </body>
 </html>

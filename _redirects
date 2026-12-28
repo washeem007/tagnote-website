@@ -1,0 +1,5 @@
+/signup https://app.tagnote.lk/signup 302
+/signin https://app.tagnote.lk/signup 302
+/login https://app.tagnote.lk/signup 302
+/me https://app.tagnote.lk/me 302
+/t/* https://app.tagnote.lk/t/:splat 302
