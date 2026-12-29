@@ -7,7 +7,8 @@ Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no externa
 ## Files
 
 - `index.html`: the main page (hero, "Try it" demo, features, spam and privacy, no app, card designer, car, questions)
-- `privacy.html`, `terms.html`: drafts, to be checked by a lawyer before customers join
+- `privacy.html`, `terms.html`, `refunds.html`: drafts, to be checked by a lawyer before customers join
+- `contact.html`: email, and the phone number and address from `js/config.js`
 - `404.html`: not-found page
 - `css/site.css`: all styles
 - `js/config.js`: the app address, and whether ordering is open
@@ -24,7 +25,7 @@ Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no externa
 
 ## Settings
 
-Change `APP_URL` or `ORDERS_OPEN` in `js/config.js`. If the app address changes, change `_redirects` too.
+Change `APP_URL`, `ORDERS_OPEN`, `PHONE` or `ADDRESS` in `js/config.js`. If the app address changes, change `_redirects` too.
 
 ## Preview locally
 

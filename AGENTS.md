@@ -32,7 +32,7 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 2. The app address lives in `js/config.js`, and in `_redirects`, which can't read it. Never write it anywhere else in the site. Links into the app use `data-app-path`, and `js/links.js` fills them in.
 3. Plain HTML, CSS and vanilla JS. No framework, build step, trackers, cookies, or external fonts and scripts.
 4. Be honest: no invented customer numbers, reviews, logos, prices, delivery times or awards.
-5. Never put keys, passwords or real phone numbers in any file.
+5. Never put keys, passwords or real phone numbers in any file. The only exception is the business `PHONE` in `js/config.js`, when washeem gives it.
 6. Commit locally, but never push unless the user tells you to.
 
 ## App pages to link to
@@ -47,7 +47,7 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - An owner can ask for the scanner's number. The scanner can say no. Never write "we never ask for their number".
 - Owners can add a second contact and an emergency contact, who must agree. Pop-up alerts work as well as SMS.
 - Spam protection that is real and can be named: two alerts for each scan, a wait between alerts (owner picks 3, 5 or 10 minutes), daily limits for each person, tag and owner, links removed from notes, notes off by default, automatic pause after many unanswered alerts, block, mute, pause, report. Do not publish the exact daily limits or how many unanswered alerts pause a tag, because that helps people who misuse it.
-- Tags can be for a car, home, pet, bag or something else. Write for all of them, not only cars. Owners can change the reasons people tap. The app has the same four fixed replies for every kind of tag (see above). The demo already shows better replies for bags, pets and homes, so **the app must get those replies before this website is published**. Never say owners can write their own replies until the app allows it.
+- Tags can be for a car, home, pet, bag or something else. Write for all of them, not only cars. Owners can change the reasons people tap. Each kind of tag has its own ready replies in the app, and the demo shows the same words. Owners can also write their own replies, up to 4.
 - The second contact and the family contact are optional, and the owner sets them up.
 - The website offers three card shapes (QR below, right, left). The round one was removed at washeem's request.
 - Do not publish this website until real SMS works. Prices stay off it until washeem says so.
@@ -56,6 +56,7 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - Alerts are deleted after 90 days. Owners can delete their account in the app.
 - Data is stored on a server in Singapore.
 - For people who scan, the app keeps technical data such as the IP address and sets a cookie, to stop spam.
+- Refunds, decided by washeem: all of the money back within 7 days of paying. `refunds.html` has the rules.
 - Ordering is not open yet, so the site must say so honestly.
 - The QR in the preview is a sample. Never put a web address in it.
 

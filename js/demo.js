@@ -28,7 +28,7 @@
       "the tag at a front gate",
       "No. 14, front gate",
       ["Parcel or delivery", "Visitor at the door", "Door or gate open", "Water or power problem", "Urgent"],
-      ["Coming to the door", "Please leave it at the gate", "Nobody is home now", "Thanks, noted"]
+      ["Coming to the door", "Please leave it at the gate", "Can't come to the door now", "Thanks, noted"]
     ]
   };
   let first = hint.textContent;
