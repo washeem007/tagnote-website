@@ -47,6 +47,8 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - An owner can ask for the scanner's number. The scanner can say no. Never write "we never ask for their number".
 - Owners can add a second contact and an emergency contact, who must agree. Pop-up alerts work as well as SMS.
 - Spam protection that is real and can be named: two alerts for each scan, a wait between alerts (owner picks 3, 5 or 10 minutes), daily limits for each person, tag and owner, links removed from notes, notes off by default, automatic pause after many unanswered alerts, block, mute, pause, report. Do not publish the exact daily limits or how many unanswered alerts pause a tag, because that helps people who misuse it.
+- When owners scan their own tag while signed in, they see their own page, with dates (licence, insurance, vaccination and so on) and reminders 14 days before, 3 days before and on the day. Only the owner sees the dates.
+- Owners can show a message to people who scan: their own words, or "I've lost this" (the only place an owner may type a phone number). The contact buttons stay below it.
 - Tags can be for a car, home, pet, bag or something else. Write for all of them, not only cars. Owners can change the reasons people tap. Each kind of tag has its own ready replies in the app, and the demo shows the same words. Owners can also write their own replies, up to 4.
 - The second contact and the family contact are optional, and the owner sets them up.
 - The website offers three card shapes (QR below, right, left). The round one was removed at washeem's request.
