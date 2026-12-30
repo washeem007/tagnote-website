@@ -33,7 +33,7 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 3. Plain HTML, CSS and vanilla JS. No framework, build step, trackers, cookies, or external fonts and scripts.
 4. Be honest: no invented customer numbers, reviews, logos, prices, delivery times or awards.
 5. Never put keys, passwords or real phone numbers in any file. The only exception is the business `PHONE` in `js/config.js`, when washeem gives it.
-6. Commit locally, but never push unless the user tells you to. A push to `main` goes live on tagnote.lk once Cloudflare is connected to the GitHub repo.
+6. Commit locally, but never push unless the user tells you to. A push to `main` goes live on tagnote.lk within a few minutes.
 7. Everything in this folder goes online except what `.assetsignore` lists. Add new notes or private files there.
 
 ## App pages to link to
@@ -53,7 +53,8 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - Tags can be for a car, home, pet, bag or something else. Write for all of them, not only cars. Owners can change the reasons people tap. Each kind of tag has its own ready replies in the app, and the demo shows the same words. Owners can also write their own replies, up to 4.
 - The second contact and the family contact are optional, and the owner sets them up.
 - The website offers three card shapes (QR below, right, left). The round one was removed at washeem's request.
-- Real SMS works since 30 Dec 2026, so the website may be published. Prices stay off it until washeem says so.
+- Real SMS works since 30 Dec 2026, so the website may be published. Prices are public since the payments build, as washeem set them: 2 months free, then Rs 900 for 1 year or Rs 1,500 for 2 years; each extra tag Rs 200 a year; a printed card Rs 1,500 once, with delivery in Colombo. They must match `plans.py` in the app.
+- Nothing renews by itself. After the paid time there are 14 extra days, then only pop-ups; emergency SMS never stop. Payments go through PayHere.
 - Owners sign in with a phone number and an SMS code. No password.
 - Owners can pause a tag, mute alerts, block a person and report misuse.
 - Alerts are deleted after 90 days. Owners can delete their account in the app.

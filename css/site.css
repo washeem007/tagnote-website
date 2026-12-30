@@ -282,6 +282,16 @@ legend span,.lab span{font-weight:400;color:var(--soft)}
 @media(max-height:700px){.buy{padding-top:88px}.buy h2{font-size:32px}.buy p{font-size:16px;margin:8px auto 14px}}
 
 /* Questions */
+.cost{padding:clamp(80px,13vh,140px) 0;background:radial-gradient(44% 40% at 88% 24%,#CDE7DB,transparent 74%),radial-gradient(40% 40% at 6% 80%,#F2E0BD,transparent 74%),var(--bg)}
+.cost .top p{margin-top:14px;color:var(--soft);font-size:19px}
+.cost dl{margin:18px 0 0}
+.cost dl div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:70px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cost dt{font-size:18px;font-weight:600;line-height:1.3}
+.cost small{display:block;color:var(--soft);font-size:15px;font-weight:400}
+.cost dd{margin:0;font-size:25px;font-weight:650;letter-spacing:-.03em;white-space:nowrap;flex:none}
+.cost .sheet p{margin-top:20px;color:var(--soft);font-size:16px}
+@media(max-width:360px){.cost dl div{gap:10px}.cost dt{font-size:17px}.cost dd{font-size:21px}}
+.cost .after{margin-top:26px;text-align:center;color:var(--soft)}
 .qs{padding:clamp(80px,13vh,140px) 0}
 .qs .wrap{display:grid;gap:30px 60px}
 .qs details{border-bottom:1px solid var(--line)}
