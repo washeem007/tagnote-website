@@ -1,0 +1,13 @@
+# Files that must not go online.
+.git
+.gitignore
+.assetsignore
+.wrangler
+wrangler.jsonc
+AGENTS.md
+CLAUDE.md
+README.md
+design
+node_modules
+.env*
+*.log

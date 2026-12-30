@@ -4,12 +4,12 @@
 A QR contact tag for Sri Lanka, starting with cars. A stranger scans the sticker with a phone camera (no app, no login) and taps a reason, e.g. "Blocking". The owner gets an SMS and replies in one tap, e.g. "Coming in 2 mins". The stranger sees the reply. **The owner's phone number is never shown.**
 
 ## What this folder is
-The public marketing website, planned for `https://tagnote.lk`. It explains TagNote and sends people to the app. It is static files only.
+The public marketing website, at `https://tagnote.lk`. It explains TagNote and sends people to the app. It is static files only.
 
 ## The two projects
 | Folder | What it is | Address |
 |---|---|---|
-| `TagNote-Website` (this one) | Public marketing website | planned `https://tagnote.lk` |
+| `TagNote-Website` (this one) | Public marketing website | `https://tagnote.lk` |
 | `TagNote-System` | The app: login, tags, scanning, alerts, admin | `https://app.tagnote.lk` |
 
 They are separate Git repos connected **only by links**. Never edit `TagNote-System` from here.
@@ -33,7 +33,8 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 3. Plain HTML, CSS and vanilla JS. No framework, build step, trackers, cookies, or external fonts and scripts.
 4. Be honest: no invented customer numbers, reviews, logos, prices, delivery times or awards.
 5. Never put keys, passwords or real phone numbers in any file. The only exception is the business `PHONE` in `js/config.js`, when washeem gives it.
-6. Commit locally, but never push unless the user tells you to.
+6. Commit locally, but never push unless the user tells you to. A push to `main` goes live on tagnote.lk once Cloudflare is connected to the GitHub repo.
+7. Everything in this folder goes online except what `.assetsignore` lists. Add new notes or private files there.
 
 ## App pages to link to
 - `/signup`: get a tag, or sign in (same page for both). People who are already signed in go straight to their tags.
@@ -52,7 +53,7 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - Tags can be for a car, home, pet, bag or something else. Write for all of them, not only cars. Owners can change the reasons people tap. Each kind of tag has its own ready replies in the app, and the demo shows the same words. Owners can also write their own replies, up to 4.
 - The second contact and the family contact are optional, and the owner sets them up.
 - The website offers three card shapes (QR below, right, left). The round one was removed at washeem's request.
-- Do not publish this website until real SMS works. Prices stay off it until washeem says so.
+- Real SMS works since 30 Dec 2026, so the website may be published. Prices stay off it until washeem says so.
 - Owners sign in with a phone number and an SMS code. No password.
 - Owners can pause a tag, mute alerts, block a person and report misuse.
 - Alerts are deleted after 90 days. Owners can delete their account in the app.

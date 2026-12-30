@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tagnote.lk/</loc></url>
-  <url><loc>https://tagnote.lk/privacy.html</loc></url>
-  <url><loc>https://tagnote.lk/terms.html</loc></url>
-  <url><loc>https://tagnote.lk/refunds.html</loc></url>
-  <url><loc>https://tagnote.lk/contact.html</loc></url>
+  <url><loc>https://tagnote.lk/privacy</loc></url>
+  <url><loc>https://tagnote.lk/terms</loc></url>
+  <url><loc>https://tagnote.lk/refunds</loc></url>
+  <url><loc>https://tagnote.lk/contact</loc></url>
 </urlset>

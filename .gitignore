@@ -18,3 +18,4 @@ Desktop.ini
 
 # Dependencies (none used, kept as a safeguard)
 node_modules/
+.wrangler/

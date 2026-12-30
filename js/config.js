@@ -6,6 +6,6 @@ window.TAGNOTE = {
   ORDERS_OPEN: false,
   // Shown on the contact page. While one is empty, the page leaves it out.
   // Use a business number and address, because everyone can see them.
-  PHONE: "",
-  ADDRESS: ""
+  PHONE: "+94 72 205 2421",
+  ADDRESS: "416/33 Thimbirigassaya Road, Colombo 05"
 };

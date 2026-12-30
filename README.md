@@ -7,7 +7,7 @@ Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no externa
 ## Files
 
 - `index.html`: the main page (hero, "Try it" demo, features, spam and privacy, no app, card designer, car, questions)
-- `privacy.html`, `terms.html`, `refunds.html`: drafts, to be checked by a lawyer before customers join
+- `privacy.html`, `terms.html`, `refunds.html`: the rules, in plain words. A lawyer has not checked them yet. When one changes, change its "Last updated" date
 - `contact.html`: email, and the phone number and address from `js/config.js`
 - `404.html`: not-found page
 - `css/site.css`: all styles
@@ -20,6 +20,7 @@ Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no externa
 - `js/scroll.js`: movement that follows the scroll
 - `og.png`: the picture shown when the link is shared
 - `_headers`, `_redirects`: security headers and short links, read by Cloudflare
+- `wrangler.jsonc`, `.assetsignore`: Cloudflare settings, and the files that must not go online
 - `robots.txt`, `sitemap.xml`: for search engines
 - `design/prototype.html`: the first design (reference only, do not edit)
 
@@ -40,5 +41,4 @@ Then visit `http://localhost:8000`.
 ## Notes
 
 - Every QR code, number plate and phone screen on the page is an example.
-- `support@tagnote.lk` must work before this website is published.
-- Do not publish before real SMS works, because people sign in with an SMS code.
+- Cloudflare builds the site from `main` on GitHub (Worker `tagnote-website`). Once that is connected, every push to `main` goes live, so test before pushing.

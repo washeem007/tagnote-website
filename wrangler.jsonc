@@ -1,0 +1,9 @@
+{
+  // Cloudflare settings: this site is only files, with no server code.
+  "name": "tagnote-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
