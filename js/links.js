@@ -31,3 +31,24 @@ document.querySelectorAll("[data-contact]").forEach((box) => {
   // Coming back with the Back button must not leave a button spinning.
   addEventListener("pageshow", () => links.forEach((a) => a.classList.remove("going")));
 })();
+
+// The bar leaves when you scroll down, so there is more room to read, and is back as soon as you scroll up.
+(() => {
+  const bar = document.querySelector(".bar");
+  if (!bar) return;
+  const show = () => bar.classList.remove("away");
+  let last = scrollY;
+  addEventListener(
+    "scroll",
+    () => {
+      // A phone bounces at both ends of the page. That is not scrolling.
+      const y = Math.min(Math.max(0, scrollY), document.documentElement.scrollHeight - innerHeight);
+      if (y < last || y < 80) show();
+      else if (y - last < 6) return; // too little to count: wait for more
+      else if (!bar.querySelector(":focus-visible")) bar.classList.add("away");
+      last = y;
+    },
+    { passive: true }
+  );
+  bar.addEventListener("focusin", show);
+})();

@@ -12,7 +12,7 @@ Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no externa
 - `404.html`: not-found page
 - `css/site.css`: all styles
 - `js/config.js`: the app address, and whether ordering is open
-- `js/links.js`: fills in every link into the app
+- `js/links.js`: fills in every link into the app, and hides the top bar while you scroll down
 - `js/card.js`: draws the card
 - `js/designer.js`: the card designer
 - `js/demo.js`: the "Try it" demo

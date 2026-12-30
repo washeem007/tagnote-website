@@ -52,6 +52,9 @@ a.signin.going{opacity:.55}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
 .brand svg{width:22px;height:22px;flex:none}
 .bar{position:fixed;z-index:30;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(1160px,100% - 40px);height:68px;padding:0 9px 0 24px;display:flex;align-items:center;gap:22px;border-radius:99px;background:#FCFBF9D1;border:1px solid #FFFFFFB3;box-shadow:0 12px 36px #06261D24,0 1px 2px #06261D1A;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7)}
+/* Scrolling down hides the bar, scrolling up brings it back (js/links.js) */
+.bar{transition:transform .28s var(--ease)}
+.bar.away{transform:translate(-50%,calc(-100% - 60px - env(safe-area-inset-top)))}
 .bar .links{display:flex;gap:2px;margin-inline:auto}
 .bar .links a,.bar .signin{display:flex;align-items:center;height:44px;padding:0 14px;border-radius:99px;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .2s,opacity .2s}
 .bar .links a:hover,.bar .signin:hover{background:#14161A0F}

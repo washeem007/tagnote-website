@@ -17,7 +17,7 @@ They are separate Git repos connected **only by links**. Never edit `TagNote-Sys
 ## The design to follow
 The live files are the design. `design/prototype.html` is the first version, kept only for reference. Do not edit it.
 
-- A floating glass bar at the top (`.bar`), never a full-width bar.
+- A floating glass bar at the top (`.bar`), never a full-width bar. It leaves on the way down and is back on the first scroll up (`js/links.js`).
 - Deep emerald sections with soft light behind glass panels, and warm paper sections between them.
 - Few words. One idea per section. Every phone number, plate and QR on the page is an example.
 
