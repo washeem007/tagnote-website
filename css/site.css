@@ -73,6 +73,7 @@ a.signin.going{opacity:.55}
 @media(max-width:350px){.bar .brand span{display:none}}
 /* On the first screen the bar is clear green glass with a soft white edge (js/links.js) */
 .bar.home{position:absolute;width:min(1360px,100% - clamp(40px,8vw,140px));background:linear-gradient(100deg,#FFFFFF1C,#FFFFFF0D 45%,#FFFFFF17);border-color:#FFFFFF52;box-shadow:0 0 26px #CFF5E42B,inset 0 1px 0 #FFFFFF38;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}
+.brand rect:last-child{fill:#0B7D59}
 .bar.home .brand rect:last-child{fill:#3CC79A}
 .bar.home .links a:hover,.bar.home .signin:hover{background:#FFFFFF1F}
 .bar.home .btn{background:#fff;color:var(--ink)}
