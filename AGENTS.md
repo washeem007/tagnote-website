@@ -44,7 +44,7 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - **Nobody needs an app, on either side. This is the main selling point.** The scanner uses the phone camera and a web page. The owner gets an SMS and uses a web page.
 - Ready reasons for a car: Blocking access, Lights left on, Window or door open, Being towed or clamped, Urgent - child or pet inside, Other. Replies: Coming in 2 mins, Coming in 10 mins, I can't come right now, Thanks, noted.
 - Written notes (up to 200 characters) are off unless the owner turns them on.
-- Emergency reports (car tags only) need a checked phone number and a photo of the car. Location is optional. The owner is told at 0, 2 and 4 minutes, and the family contact at 5 minutes if the owner has not answered. Normal alerts have no photos, voice notes or location.
+- Emergency reports work for every kind of tag and need a checked phone number and a photo of the place or thing. Location is optional. The owner is told at 0, 2 and 4 minutes, and the family contact at 5 minutes if the owner has not answered. Normal alerts have no photos, voice notes or location.
 - An owner can ask for the scanner's number. The scanner can say no. Never write "we never ask for their number".
 - Owners can add a second contact and an emergency contact, who must agree. Pop-up alerts work as well as SMS.
 - Spam protection that is real and can be named: two alerts for each scan, a wait between alerts (owner picks 3, 5 or 10 minutes), daily limits for each person, tag and owner, links removed from notes, notes off by default, automatic pause after many unanswered alerts, block, mute, pause, report. Do not publish the exact daily limits or how many unanswered alerts pause a tag, because that helps people who misuse it.
@@ -53,10 +53,11 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 - Tags can be for a car, home, pet, bag or something else. Write for all of them, not only cars. Owners can change the reasons people tap. Each kind of tag has its own ready replies in the app, and the demo shows the same words. Owners can also write their own replies, up to 4.
 - The second contact and the family contact are optional, and the owner sets them up.
 - The website offers three card shapes (QR below, right, left). The round one was removed at washeem's request.
-- Real SMS works since 30 Dec 2026, so the website may be published. Prices are public since the payments build, as washeem set them: 2 months free, then Rs 900 for 1 year or Rs 1,500 for 2 years; each extra tag Rs 200 a year; a printed card Rs 1,500 once, with delivery in Colombo. They must match `plans.py` in the app.
+- Real SMS works since 30 Dec 2026, so the website may be published. Prices are public since the payments build, as washeem set them: 2 months free, then Rs 800 for 1 year or Rs 1,200 for 2 years; each extra tag adds Rs 100 to the plan in total, not for each year; a printed card Rs 1,500 once, with delivery in Colombo. They must match `plans.py` in the app, and `js/prices.js` works out the totals. Always say it is one payment, so nobody reads it as a monthly price.
 - Nothing renews by itself. After the paid time there are 14 extra days, then only pop-ups; emergency SMS never stop. Payments go through PayHere.
-- Owners sign in with a phone number and an SMS code. No password.
-- Owners can pause a tag, mute alerts, block a person and report misuse.
+- Owners sign in with a phone number and an SMS code, which works for 10 minutes. No password.
+- `js/signed-in.js` sends people who are signed in to the app from the front page to the app. It reads the cookie `tn_in`, which only the app sets. All other pages stay open for them, and `?stay=1` shows the front page.
+- Owners can pause a tag, pause alerts for 1, 8 or 24 hours, block a person and report misuse.
 - Alerts are deleted after 90 days. Owners can delete their account in the app.
 - Data is stored on a server in Singapore.
 - For people who scan, the app keeps technical data such as the IP address and sets a cookie, to stop spam.

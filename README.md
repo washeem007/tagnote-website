@@ -1,22 +1,25 @@
 # TagNote Website
 
-Public marketing website for TagNote — a QR contact tag for Sri Lanka, starting with cars.
+Public marketing website for TagNote — a QR contact tag for Sri Lanka, for cars, bags, pets, homes and more.
 
 Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no external fonts or scripts, and no backend.
 
 ## Files
 
-- `index.html`: the main page (hero, "Try it" demo, features, spam and privacy, no app, card designer, car, questions)
+- `index.html`: the main page (hero with the film, "Try it" demo, no app, what the tag does, card designer, safe from spam, prices, questions)
 - `privacy.html`, `terms.html`, `refunds.html`: the rules, in plain words. A lawyer has not checked them yet. When one changes, change its "Last updated" date
 - `contact.html`: email, and the phone number and address from `js/config.js`
 - `404.html`: not-found page
 - `css/site.css`: all styles
 - `js/config.js`: the app address, and whether ordering is open
 - `js/links.js`: fills in every link into the app, and hides the top bar while you scroll down
+- `js/signed-in.js`: opens the app for people who are signed in there (front page only; `/?stay=1` shows the page)
+- `js/film.js`: the short film on the first screen, drawn in code
+- `js/prices.js`: the price counter
 - `js/card.js`: draws the card
 - `js/designer.js`: the card designer
 - `js/demo.js`: the "Try it" demo
-- `js/words.js`: the changing card on the first screen, and the changing word in the last line
+- `js/words.js`: the changing word in the last line
 - `js/scroll.js`: movement that follows the scroll
 - `og.png`: the picture shown when the link is shared
 - `_headers`, `_redirects`: security headers and short links, read by Cloudflare

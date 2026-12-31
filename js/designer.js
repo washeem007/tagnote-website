@@ -113,6 +113,22 @@
     $("text").dispatchEvent(new Event("input"));
   };
 
+  // On a phone only one group of choices shows at a time.
+  const tabs = [...document.querySelectorAll("#tabs button")];
+  tabs.forEach((b) => {
+    b.onclick = () => {
+      $("form").dataset.tab = b.dataset.tab;
+      tabs.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    };
+  });
+  const maker = $("design");
+  $("text").addEventListener("focus", () => {
+    if (!matchMedia("(max-width:859px) and (pointer:coarse)").matches) return;
+    maker.classList.add("typing");
+    setTimeout(() => $("table").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }), 250);
+  });
+  $("text").addEventListener("blur", () => setTimeout(() => document.activeElement === $("text") || maker.classList.remove("typing"), 300));
+
   $("form").onsubmit = (e) => e.preventDefault();
 
   if (!calm && matchMedia("(hover:hover)").matches) {

@@ -37,12 +37,30 @@ document.querySelectorAll("[data-contact]").forEach((box) => {
   const bar = document.querySelector(".bar");
   if (!bar) return;
   const show = () => bar.classList.remove("away");
+  // On the first screen the bar is part of the page: clear glass, white words, and it scrolls away with the page.
+  const hero = document.querySelector(".hero");
+  const home = () => {
+    if (!hero) return false;
+    const on = hero.getBoundingClientRect().bottom > 90;
+    if (on !== bar.classList.contains("home")) {
+      bar.classList.add("still");
+      bar.classList.toggle("home", on);
+      bar.classList.toggle("away", !on);
+      void bar.offsetWidth;
+      bar.classList.remove("still");
+    }
+    return on;
+  };
   let last = scrollY;
   addEventListener(
     "scroll",
     () => {
       // A phone bounces at both ends of the page. That is not scrolling.
       const y = Math.min(Math.max(0, scrollY), document.documentElement.scrollHeight - innerHeight);
+      if (home()) {
+        last = y;
+        return;
+      }
       if (y < last || y < 80) show();
       else if (y - last < 6) return; // too little to count: wait for more
       else if (!bar.querySelector(":focus-visible")) bar.classList.add("away");
@@ -51,4 +69,21 @@ document.querySelectorAll("[data-contact]").forEach((box) => {
     { passive: true }
   );
   bar.addEventListener("focusin", show);
+  home();
+})();
+
+// A quick way back to the top. It appears after one screen of scrolling.
+(() => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "totop";
+  b.setAttribute("aria-label", "Back to the top");
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  b.onclick = () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  document.body.append(b);
+  const look = () => b.classList.toggle("on", scrollY > innerHeight);
+  addEventListener("scroll", look, { passive: true });
+  look();
+  const maker = document.getElementById("design");
+  if (maker) new IntersectionObserver(([e]) => b.classList.toggle("busy", e.isIntersecting), { rootMargin: "-40% 0px -20% 0px" }).observe(maker);
 })();

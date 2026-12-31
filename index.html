@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
+<script src="js/config.js"></script>
+<script src="js/signed-in.js"></script>
 </head>
 <body>
 <a class="skiplink" href="#main">Skip to content</a>
@@ -27,8 +29,6 @@
   <div class="links">
     <a href="#try">How it works</a>
     <a href="#more">Features</a>
-    <a href="#safety">Safety</a>
-    <a href="#design">Your card</a>
     <a href="#prices">Prices</a>
     <a href="#questions">Questions</a>
   </div>
@@ -40,29 +40,112 @@
   <div class="wrap">
     <div class="intro">
       <h1>Let people reach you, not your number</h1>
-      <p>A small QR tag for your car, bag, pet or home. Anyone can scan it to send you a message. Your number stays private.</p>
+      <p>A small QR tag for your car, bag, pet or home. People scan it to message you.</p>
       <div class="cta">
         <a class="btn light" href="/signup" data-app-path="/signup"><span>Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn clear" href="#try">Try it here</a>
       </div>
-      <ul class="facts">
-        <li>No app needed</li>
-        <li>No password</li>
-        <li>Works with any phone camera</li>
-      </ul>
     </div>
-    <div class="stage" id="stage" aria-hidden="true">
-      <div class="pane"><div class="c" id="heroCard"></div></div>
-      <div class="chip in"><i class="dot"></i><div><b id="heroSay">Blocking access</b><small id="heroTag">WP CAB-1234, just now</small></div></div>
-      <div class="chip out"><i class="tick"></i><div><b id="heroReply">Coming in 2 mins</b><small>Your reply, sent</small></div></div>
+    <div class="film" id="film" data-live>
+      <svg viewBox="0 0 600 600" role="img" aria-label="A short film. Someone scans the tag on a suitcase and taps I found this. The owner sees it and taps On my way, thanks. No phone number is shown. Then the tag is shown on a car, keys, a helmet, a wallet, a laptop and a hotel door.">
+        <g class="fa">
+          <g id="fThing"></g>
+          <g class="fcam">
+            <rect x="330" y="120" width="230" height="430" rx="36" fill="#0B0D0F" stroke="#FFFFFF40" stroke-width="2"/><rect x="339" y="129" width="212" height="412" rx="28" fill="#33423C"/>
+            <g id="fCard"></g>
+            <path d="M362 212V194Q362 182 374 182H392M498 182H516Q528 182 528 194V212M528 432V450Q528 462 516 462H498M392 462H374Q362 462 362 450V432" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+            <rect class="fline" x="366" y="196" width="158" height="5" rx="2.5" fill="#5FE0B2"/>
+            <g class="fgot" transform-origin="445 322"><circle cx="445" cy="322" r="44" fill="#0F5C46"/><path d="M425 323L440 338L467 308" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+        </g>
+        <g id="fMore"></g>
+        <g class="fb">
+          <g class="fl"><text class="flab" x="155" y="34" text-anchor="middle">They scan</text><rect x="30" y="50" width="250" height="480" rx="38" fill="#0B0D0F" stroke="#FFFFFF40" stroke-width="2"/><rect x="39" y="59" width="232" height="462" rx="30" fill="#fff"/>
+            <text class="t1" x="54" y="112" data-f="tag"></text><text class="t2" x="54" y="144">What's happening?</text>
+            <rect class="fr1" x="51" y="168" width="208" height="58" rx="16"/><text class="t3 fr1t" x="68" y="204" data-f="r1"></text>
+            <rect class="frx" x="51" y="238" width="208" height="58" rx="16"/><text class="t3" x="68" y="274" data-f="r2"></text>
+            <rect class="frx" x="51" y="308" width="208" height="58" rx="16"/><text class="t3" x="68" y="344" data-f="r3"></text>
+            <circle class="ftap a" cx="215" cy="204" r="22"/>
+            <g class="fgreen"><rect x="39" y="59" width="232" height="462" rx="30" fill="#17694F"/><rect x="51" y="190" width="208" height="150" rx="24" fill="#fff"/><text class="t1" x="70" y="226">The owner says</text><rect x="64" y="244" width="182" height="72" rx="18" fill="#E9F4F0"/><text class="t4" x="155" y="287" text-anchor="middle" data-f="reply"></text><circle cx="155" cy="135" r="30" fill="#fff"/><path d="M141 136L151 146L170 125" fill="none" stroke="#0F5C46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+          <g class="fo"><text class="flab" x="445" y="34" text-anchor="middle">You answer</text><rect x="320" y="50" width="250" height="480" rx="38" fill="#0B0D0F" stroke="#FFFFFF40" stroke-width="2"/><rect x="329" y="59" width="232" height="462" rx="30" fill="#fff"/>
+            <text class="fclock" x="445" y="150" text-anchor="middle">9:41</text>
+            <g class="fnote"><rect x="336" y="184" width="218" height="92" rx="20" fill="#E9F4F0"/><text class="t1" x="352" y="212">TagNote, now</text><text class="t2" x="352" y="238" data-f="r1"></text><text class="t1" x="352" y="262" data-f="tag"></text></g>
+            <g class="frep"><rect class="fo1" x="341" y="306" width="208" height="58" rx="16"/><text class="t3 fo1t" x="445" y="342" text-anchor="middle" data-f="reply"></text><rect class="frx" x="341" y="376" width="208" height="58" rx="16"/><text class="t3" x="445" y="412" text-anchor="middle">Thanks, noted</text></g>
+            <circle class="ftap b" cx="505" cy="342" r="22"/>
+          </g>
+          <g class="ffly a"><circle r="38" fill="#0F5C46"/><path d="M-15 -12H15Q21 -12 21 -6V8Q21 14 15 14H-4L-13 22V14H-15Q-21 14 -21 8V-6Q-21 -12 -15 -12Z" fill="#fff"/><path d="M-10 -3H10M-10 5H3" stroke="#0F5C46" stroke-width="3.4" stroke-linecap="round"/></g>
+          <g class="ffly b"><circle r="38" fill="#0F5C46"/><path d="M-15 -12H15Q21 -12 21 -6V8Q21 14 15 14H-4L-13 22V14H-15Q-21 14 -21 8V-6Q-21 -12 -15 -12Z" fill="#fff"/><path d="M-10 -3H10M-10 5H3" stroke="#0F5C46" stroke-width="3.4" stroke-linecap="round"/></g>
+          <g class="flock"><rect x="150" y="544" width="300" height="54" rx="27" fill="#fff"/><path d="M182 569V563A8 8 0 0 1 198 563V569" fill="none" stroke="#0F5C46" stroke-width="3.5"/><rect x="178" y="568" width="24" height="17" rx="5" fill="#0F5C46"/><text x="216" y="578" class="t5">Number never shown</text></g>
+        </g>
+      </svg>
+      <button type="button" id="filmStop" aria-label="Pause the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5V19M16 5V19" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="pl" d="M8 5L19 12L8 19Z" fill="currentColor"/></svg></button>
     </div>
   </div>
 </header>
 
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+        <defs>
+          <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#50616A"/><stop offset="1" stop-color="#1F282D"/></linearGradient>
+          <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F4F2"/><stop offset="1" stop-color="#B9C0BC"/></linearGradient>
+          <linearGradient id="lug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E6A98"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient>
+          <linearGradient id="lap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9DEE0"/><stop offset="1" stop-color="#A2ABB0"/></linearGradient>
+          <clipPath id="ws"><path d="M392 182Q600 158 808 182Q880 280 948 398Q600 372 252 398Q320 280 392 182Z"/></clipPath>
+        <g id="wholecar">
+        <ellipse cx="600" cy="668" rx="500" ry="26" style="fill:var(--floor)"/>
+        <rect x="172" y="560" width="112" height="112" rx="26" fill="#1D2125"/>
+        <rect x="916" y="560" width="112" height="112" rx="26" fill="#1D2125"/>
+        <path d="M362 176Q600 128 838 176Q920 280 988 404Q1062 430 1070 520L1064 612Q1060 640 1024 640H176Q140 640 136 612L130 520Q138 430 212 404Q280 280 362 176Z" fill="url(#bd)"/>
+        <path d="M150 352Q152 322 196 322Q236 324 244 372L236 392Q170 398 150 352Z" fill="#D6DAD7"/>
+        <path d="M1050 352Q1048 322 1004 322Q964 324 956 372L964 392Q1030 398 1050 352Z" fill="#D6DAD7"/>
+        <path d="M392 182Q600 158 808 182Q880 280 948 398Q600 372 252 398Q320 280 392 182Z" fill="url(#gl)"/>
+        <g clip-path="url(#ws)">
+          <path d="M430 420V312Q432 276 476 274H520Q560 276 562 312V420Z" fill="#161D21"/>
+          <path d="M640 420V312Q642 276 686 274H730Q770 276 772 312V420Z" fill="#161D21"/>
+          <rect x="456" y="236" width="82" height="50" rx="18" fill="#161D21"/>
+          <rect x="664" y="236" width="82" height="50" rx="18" fill="#161D21"/>
+          <path d="M640 400A74 60 0 0 1 788 400" fill="none" stroke="#0D1215" stroke-width="13"/>
+          <path d="M560 150L420 420H520L660 150Z" fill="#fff" opacity=".07"/>
+          <path d="M690 150L550 420H576L716 150Z" fill="#fff" opacity=".07"/>
+        </g>
+        <rect x="566" y="180" width="68" height="22" rx="9" fill="#0F1417"/>
+        <path d="M590 398Q470 380 400 392M900 396Q780 372 690 386" fill="none" stroke="#0F1417" stroke-width="6" stroke-linecap="round"/>
+        <path d="M222 410Q600 382 978 410Q930 470 906 500Q600 470 294 500Q270 470 222 410Z" fill="#fff" opacity=".5"/>
+        <path d="M160 488Q240 470 330 508Q322 548 262 550Q176 548 160 488Z" fill="#F9FBFA" stroke="#8E9894" stroke-width="4"/>
+        <path d="M1040 488Q960 470 870 508Q878 548 938 550Q1024 548 1040 488Z" fill="#F9FBFA" stroke="#8E9894" stroke-width="4"/>
+        <circle cx="246" cy="516" r="17" fill="#CBD6D2"/>
+        <circle cx="954" cy="516" r="17" fill="#CBD6D2"/>
+        <path d="M398 516H802L780 566H420Z" fill="#23292D"/>
+        <path d="M412 532H788M418 549H782" stroke="#59636A" stroke-width="4"/>
+        <rect x="512" y="582" width="176" height="40" rx="6" fill="#fff" stroke="#8E9894" stroke-width="2"/>
+        <text x="600" y="611" text-anchor="middle" font-size="27" font-weight="700" fill="#14161A" font-family="Arial,sans-serif">CAB-1234</text>
+        </g>
+        <g id="luggage">
+          <ellipse cx="2100" cy="668" rx="230" ry="20" style="fill:var(--floor)"/>
+          <path d="M2035 262V150Q2035 128 2057 128H2143Q2165 128 2165 150V262" fill="none" stroke="#59636A" stroke-width="13"/>
+          <rect x="1965" y="640" width="46" height="30" rx="12" fill="#1D2125"/><rect x="2189" y="640" width="46" height="30" rx="12" fill="#1D2125"/>
+          <rect x="1930" y="250" width="340" height="400" rx="46" fill="url(#lug)"/>
+          <path d="M2002 262V638M2064 262V638M2136 262V638M2198 262V638" stroke="#0B2036" stroke-opacity=".34" stroke-width="7" stroke-linecap="round"/>
+          <path d="M1945 300Q1948 268 1984 265" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
+          <rect x="2050" y="242" width="100" height="20" rx="10" fill="#0F2238"/>
+          <path d="M2100 258Q2128 292 2130 322" fill="none" stroke="#C99A4B" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <g id="laptop">
+          <ellipse cx="3600" cy="672" rx="430" ry="18" style="fill:var(--floor)"/>
+          <path d="M3262 545L3234 668M3938 545L3966 668" stroke="#8B6A46" stroke-width="22" stroke-linecap="round"/>
+          <rect x="3180" y="516" width="840" height="36" rx="14" fill="#B78B5E"/><rect x="3180" y="516" width="840" height="11" rx="5" fill="#D2A878"/>
+          <rect x="3368" y="196" width="464" height="306" rx="24" fill="url(#lap)"/>
+          <path d="M3392 206H3808" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+          <path d="M3328 500H3872L3858 514Q3852 518 3840 518H3360Q3348 518 3342 514Z" fill="#8E979C"/>
+          <path d="M3896 516V466Q3896 458 3904 458H3956Q3964 458 3964 466V492Q3964 516 3940 516Z" fill="#F3F1EC"/><path d="M3964 470Q3988 470 3988 484T3962 499" fill="none" stroke="#F3F1EC" stroke-width="9"/>
+        </g>
+        </defs>
+</svg>
+
 <main id="main">
   <section class="say">
     <div class="wrap pin">
-      <p id="say"><s>A number on your windscreen is there for everyone to copy.</s> A TagNote card lets them reach you, and nothing more.</p>
+      <p id="say"><s>A number on your valuables is there for everyone to copy.</s> A TagNote card lets them reach you, and nothing more.</p>
     </div>
   </section>
 
@@ -164,98 +247,6 @@
     </div>
   </section>
 
-  <section class="more" id="more">
-    <div class="wrap">
-      <h2 class="up">What your tag does for you.</h2>
-      <div class="tiles">
-        <article class="tile wide up">
-          <div>
-            <h3>People can reach you without your number</h3>
-            <p>They scan, tap a reason and you are told. Your number is never on the card, and never shown to them.</p>
-          </div>
-          <div class="path" aria-hidden="true">
-            <span>They scan</span><i></i><span class="hid"><b></b><b></b><b></b></span><i></i><span>You know</span>
-          </div>
-        </article>
-        <article class="tile up">
-          <div class="bub" aria-hidden="true"><i>Coming in 2 mins</i></div>
-          <h3>Reply in one tap</h3>
-          <p>Pick a ready answer, or write your own. They see it on the same page.</p>
-        </article>
-        <article class="tile up">
-          <div class="ask" aria-hidden="true"><i>Share</i><i>No thanks</i></div>
-          <h3>Need to talk?</h3>
-          <p>You can ask for their number. The person who scanned can share it if they wish.</p>
-        </article>
-        <article class="tile up">
-          <div class="who" aria-hidden="true"><i>You</i><i>+</i></div>
-          <h3>A second person</h3>
-          <p>Add someone you trust, and they are told if you don't reply. It's optional, and you set it up yourself.</p>
-        </article>
-        <article class="tile up">
-          <div class="kinds" aria-hidden="true"><i>Car</i><i>Bag</i><i>Pet</i><i>Home</i><i>Anything</i></div>
-          <h3>The possibilities are endless</h3>
-          <p>Tag anything. You choose its name, and the reasons people can tap.</p>
-        </article>
-        <article class="tile long up">
-          <div>
-            <h3>Help in a car emergency</h3>
-            <p>After an accident, someone at your car can send a photo and reach you. If you add a family contact, they are told when you don't answer in 5 minutes. That part is optional.</p>
-          </div>
-          <ol class="line" aria-hidden="true">
-            <li><b>Now</b>You are told</li>
-            <li><b>2 min</b>You are told again</li>
-            <li><b>4 min</b>One more try</li>
-            <li class="fam"><b>5 min</b>Your family is told</li>
-          </ol>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="guard" id="safety">
-    <div class="wrap">
-      <div class="top">
-        <h2 class="up">Made to stop spam.</h2>
-        <p class="up">What we do, and why. Most of it works by itself.</p>
-      </div>
-      <div class="two">
-        <div class="sheet up">
-          <h3>TagNote does this for you</h3>
-          <ul>
-            <li><b>Two alerts for each scan</b>To send more, they have to scan the tag again. <span>Someone who has walked away can't keep sending alerts.</span></li>
-            <li><b>A wait between alerts</b>You choose 3, 5 or 10 minutes. <span>Nobody can make your phone ring again and again.</span></li>
-            <li><b>Daily limits</b>For each person, each tag and each owner. <span>Even a group of people can't flood you with alerts.</span></li>
-            <li><b>No links</b>Web links are taken out of every note. <span>Your tag can't be used to send you adverts or scams.</span></li>
-            <li><b>Automatic pause</b>If many alerts go unanswered, your tag pauses itself. <span>A prank stops even when you aren't looking at your phone.</span></li>
-            <li><b>Checked emergency reports</b>They need a photo, and a phone number we check with a code. <span>People think twice about a false report when they can be traced.</span></li>
-          </ul>
-        </div>
-        <div class="sheet up">
-          <h3>You decide the rest</h3>
-          <ul>
-            <li><b>Block a person</b>They can't send alerts to that tag any more. <span>One troublemaker is stopped, and everyone else can still reach you.</span></li>
-            <li><b>Mute for today</b>Alerts start again tomorrow. <span>You get a quiet day, and you can't forget to turn it back on.</span></li>
-            <li><b>Pause your tag</b>Turn it off for as long as you like. <span>While it is off, nobody can send you anything.</span></li>
-            <li><b>Notes are off</b>People only tap reasons, unless you allow short notes. <span>Nobody can write you something rude.</span></li>
-            <li><b>Report misuse</b>It blocks that person and tells the TagNote team. <span>We learn how people misuse tags, so we can stop it.</span></li>
-            <li><b>False emergency?</b>Mark it as false, and that person is blocked on every tag. <span>They can't try the same thing on someone else.</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="priv up" id="privacy">
-        <h2>How we protect your privacy</h2>
-        <ul>
-          <li>Your number is never shown to people who scan.</li>
-          <li>Alerts are deleted after 90 days.</li>
-          <li>We never sell your information.</li>
-          <li>You can delete your account at any time.</li>
-        </ul>
-        <a href="privacy.html">Read the privacy note<svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-    </div>
-  </section>
-
   <section class="noapp" id="noapp">
     <div class="wrap">
       <h2>No app.<br>Not for you.<br>Not for them.</h2>
@@ -271,130 +262,97 @@
     </div>
   </section>
 
+  <section class="more" id="more">
+    <div class="wrap">
+      <h2 class="up">What your tag does for you.</h2>
+      <div class="tiles" data-live>
+        <article class="tile up a-num">
+          <svg class="an" viewBox="0 0 240 130" aria-hidden="true"><rect x="10" y="36" width="220" height="62" rx="31" fill="#fff"/><text x="32.0" y="76" class="dg" style="--i:0">0</text><circle cx="32.0" cy="67" r="6" class="dd" style="--i:0"/><text x="49.5" y="76" class="dg" style="--i:1">7</text><circle cx="49.5" cy="67" r="6" class="dd" style="--i:1"/><text x="67.0" y="76" class="dg" style="--i:2">X</text><circle cx="67.0" cy="67" r="6" class="dd" style="--i:2"/><text x="93.5" y="76" class="dg" style="--i:3">X</text><circle cx="93.5" cy="67" r="6" class="dd" style="--i:3"/><text x="111.0" y="76" class="dg" style="--i:4">X</text><circle cx="111.0" cy="67" r="6" class="dd" style="--i:4"/><text x="128.5" y="76" class="dg" style="--i:5">X</text><circle cx="128.5" cy="67" r="6" class="dd" style="--i:5"/><text x="155.0" y="76" class="dg" style="--i:6">X</text><circle cx="155.0" cy="67" r="6" class="dd" style="--i:6"/><text x="172.5" y="76" class="dg" style="--i:7">X</text><circle cx="172.5" cy="67" r="6" class="dd" style="--i:7"/><text x="190.0" y="76" class="dg" style="--i:8">X</text><circle cx="190.0" cy="67" r="6" class="dd" style="--i:8"/><text x="207.5" y="76" class="dg" style="--i:9">X</text><circle cx="207.5" cy="67" r="6" class="dd" style="--i:9"/></svg>
+          <h3>Your number stays hidden</h3>
+          <p class="only-read">People scan and tap a reason. Your number is never shown to them.</p>
+        </article>
+        <article class="tile up a-rep">
+          <svg class="an" viewBox="0 0 240 130" aria-hidden="true"><rect x="14" y="8" width="132" height="36" rx="18" fill="#FFFFFF33"/><text x="80" y="33" class="wt">Lights left on</text><g class="opt"><rect x="20" y="66" width="96" height="42" rx="21" fill="none" stroke="#FFFFFF80" stroke-width="2"/><text x="68" y="93" class="wt">2 mins</text><rect x="124" y="66" width="96" height="42" rx="21" fill="none" stroke="#FFFFFF80" stroke-width="2"/><text x="172" y="93" class="wt">10 mins</text></g><circle class="tapdot" cx="68" cy="88" r="13"/><g class="ans"><rect x="66" y="66" width="162" height="42" rx="21" fill="#fff"/><text x="147" y="93" class="gt">Coming in 2 mins</text></g></svg>
+          <h3>Reply in one tap</h3>
+          <p class="only-read">Pick a ready answer, or write your own.</p>
+        </article>
+        <article class="tile up a-ask">
+          <svg class="an" viewBox="0 0 240 130" aria-hidden="true"><g class=""><circle cx="40" cy="66" r="28" fill="#fff"/><circle cx="40" cy="59.84" r="8.4" fill="#0F5C46"/><path d="M25.439999999999998 82.24A14.56 12.88 0 0 1 54.56 82.24Z" fill="#0F5C46"/></g><g class=""><circle cx="200" cy="66" r="28" fill="#BFE6D3"/><circle cx="200" cy="59.84" r="8.4" fill="#0F5C46"/><path d="M185.44 82.24A14.56 12.88 0 0 1 214.56 82.24Z" fill="#0F5C46"/></g><path d="M78 66H162" stroke="#FFFFFF66" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g class="q"><circle r="21" fill="#fff"/><path d="M-6 -5A6.5 6.5 0 1 1 2 2Q0 3 0 6M0 11V11.5" fill="none" stroke="#0F5C46" stroke-width="3.6" stroke-linecap="round"/></g><g class="call"><circle r="21" fill="#3CC79A"/><path d="M-10 -11H-4L-1 -4L-5 -1.5A16 16 0 0 0 1.500 5L4 1L11 4V10A3 3 0 0 1 8 13A21 21 0 0 1 -13 -8A3 3 0 0 1 -10 -11Z" fill="#06261D"/></g></svg>
+          <h3>Need to talk? Ask</h3>
+          <p class="only-read">You can ask for their number. They choose whether to share it.</p>
+        </article>
+        <article class="tile up a-two">
+          <svg class="an" viewBox="0 0 240 130" aria-hidden="true"><g class="me"><circle cx="54" cy="66" r="30" fill="#fff"/><circle cx="54" cy="59.4" r="9.0" fill="#0F5C46"/><path d="M38.4 83.4A15.600000000000001 13.8 0 0 1 69.6 83.4Z" fill="#0F5C46"/></g><circle class="ring" cx="54" cy="66" r="40" pathLength="100" transform="rotate(-90 54 66)"/><path class="go" d="M108 66H142M132 56L143 66L132 76" pathLength="100"/><g class="other"><circle cx="190" cy="66" r="30" fill="#BFE6D3"/><circle cx="190" cy="59.4" r="9.0" fill="#0F5C46"/><path d="M174.4 83.4A15.600000000000001 13.8 0 0 1 205.6 83.4Z" fill="#0F5C46"/></g><circle class="ring2" cx="190" cy="66" r="40"/></svg>
+          <h3>No answer? Someone else is told</h3><small>Optional</small>
+          <p class="only-read">Add someone you trust. They are told if you do not reply. This is optional.</p>
+        </article>
+        <article class="tile up a-any">
+          <svg class="an" viewBox="0 0 240 130" aria-hidden="true"><rect x="74" y="8" width="92" height="114" rx="20" fill="#fff"/><g class="ic" style="--i:0" transform="translate(120 65)"><g class="in"><path d="M-30 12V0L-22 -16Q-20 -20 -15 -20H15Q20 -20 22 -16L30 0V12ZM-24 12V19H-14V12M14 12V19H24V12M-24 0H24"/></g></g><g class="ic" style="--i:1" transform="translate(120 65)"><g class="in"><path d="M-22 -10H22V20H-22ZM-9 -10V-19H9V-10M-22 3H22"/></g></g><g class="ic" style="--i:2" transform="translate(120 65)"><g class="in"><circle cx="-13" cy="0" r="11"/><path d="M-2 0H26V10M15 0V8"/></g></g><g class="ic" style="--i:3" transform="translate(120 65)"><g class="in"><path d="M-24 -2L0 -22L24 -2M-17 -7V20H17V-7M-5 20V6H5V20"/></g></g><g class="ic" style="--i:4" transform="translate(120 65)"><g class="in"><path d="M0 -2Q14 6 14 14Q12 21 0 17Q-12 21 -14 14Q-14 6 0 -2Z"/><circle cx="-19" cy="-3" r="5"/><circle cx="-8" cy="-15" r="5"/><circle cx="8" cy="-15" r="5"/><circle cx="19" cy="-3" r="5"/></g></g></svg>
+          <h3>Tag anything</h3>
+          <p class="only-read">Cars, bags, pets, keys, your home and more. You choose the name and the reasons.</p>
+        </article>
+        <article class="tile up a-em">
+          <svg class="an" viewBox="0 0 240 130" aria-hidden="true"><path d="M30 92H210" stroke="#FFFFFF40" stroke-width="5" stroke-linecap="round"/><path class="run" d="M30 92H210" pathLength="100"/><circle class="stop s0" cx="30" cy="92" r="9"/><text x="30" y="122" class="wt sm">Now</text><circle class="stop s1" cx="102" cy="92" r="9"/><text x="102" y="122" class="wt sm">2</text><circle class="stop s2" cx="156" cy="92" r="9"/><text x="156" y="122" class="wt sm">4</text><circle class="stop fam" cx="210" cy="92" r="9"/><text x="206" y="122" class="wt sm">5 min</text><g class="cam"><rect x="10" y="24" width="42" height="31" rx="8" fill="#fff"/><path d="M22 24L26 17H36L40 24Z" fill="#fff"/><circle cx="31" cy="40" r="8.500" fill="none" stroke="#0F5C46" stroke-width="4"/></g><g class="heart"><circle cx="210" cy="42" r="25" fill="#FFB4A8"/><path d="M210 55L197 42A7.600 7.600 0 0 1 210 34A7.600 7.600 0 0 1 223 42Z" fill="#98190F"/></g></svg>
+          <h3>Help in an emergency</h3><small>Family part is optional</small>
+          <p class="only-read">For anything you tag. Someone there can send you a photo. If you add a family contact, they are told when you do not answer in 5 minutes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="maker" id="design">
     <div class="wrap">
       <div class="top">
         <h2>Make it yours.</h2>
-        <p>Pick a colour, a shape and your own words.</p>
       </div>
       <div class="desk">
         <div class="table" id="table"><div class="c" id="live" data-card></div></div>
-        <form id="form">
-          <fieldset>
+        <form id="form" data-tab="colour">
+          <div class="tabs" id="tabs" role="group" aria-label="What to change">
+            <button type="button" data-tab="colour" aria-pressed="true">Colour</button>
+            <button type="button" data-tab="layout" aria-pressed="false">Layout</button>
+            <button type="button" data-tab="words" aria-pressed="false">Words</button>
+          </div>
+          <fieldset class="part" data-part="colour">
             <legend>Colour <span id="cname">Emerald</span></legend>
             <div class="cols" id="cols"></div>
           </fieldset>
-          <fieldset>
+          <fieldset class="part" data-part="layout">
             <legend>Where the QR goes</legend>
             <div class="lay" id="lay"></div>
           </fieldset>
+          <div class="part" data-part="words">
           <label class="lab" for="text">Your text <span id="count"></span></label>
           <input id="text" maxlength="20" autocomplete="off" aria-describedby="err">
           <div class="ideas" id="ideas"><button type="button">Need me to move?</button><button type="button">Found this?</button><button type="button">Found me?</button><button type="button">Looking for us?</button></div>
           <div id="err" aria-live="polite"></div>
-          <a class="btn full" href="#yours">See it on your things</a>
+          </div>
+          <a class="btn full" id="order" href="/signup" data-app-path="/signup"><span id="orderText">Get your tag</span></a>
+          <p class="order-note" id="orderNote">Printed cards are coming soon. For now, print your QR yourself.</p>
         </form>
       </div>
     </div>
   </section>
 
-  <section class="yours" id="yours">
-    <div class="pin" id="park">
-      <svg id="car" viewBox="0 0 1200 750" aria-hidden="true">
-        <defs>
-          <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#50616A"/><stop offset="1" stop-color="#1F282D"/></linearGradient>
-          <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F4F2"/><stop offset="1" stop-color="#B9C0BC"/></linearGradient>
-          <linearGradient id="lug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E6A98"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient>
-          <linearGradient id="lap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9DEE0"/><stop offset="1" stop-color="#A2ABB0"/></linearGradient>
-          <clipPath id="ws"><path d="M392 182Q600 158 808 182Q880 280 948 398Q600 372 252 398Q320 280 392 182Z"/></clipPath>
-        </defs>
-        <rect x="-3000" y="640" width="13000" height="2600" fill="#B8C4BE"/>
-        <ellipse cx="600" cy="668" rx="500" ry="26" fill="#8FA097"/>
-        <rect x="172" y="560" width="112" height="112" rx="26" fill="#1D2125"/>
-        <rect x="916" y="560" width="112" height="112" rx="26" fill="#1D2125"/>
-        <path d="M362 176Q600 128 838 176Q920 280 988 404Q1062 430 1070 520L1064 612Q1060 640 1024 640H176Q140 640 136 612L130 520Q138 430 212 404Q280 280 362 176Z" fill="url(#bd)"/>
-        <path d="M150 352Q152 322 196 322Q236 324 244 372L236 392Q170 398 150 352Z" fill="#D6DAD7"/>
-        <path d="M1050 352Q1048 322 1004 322Q964 324 956 372L964 392Q1030 398 1050 352Z" fill="#D6DAD7"/>
-        <path d="M392 182Q600 158 808 182Q880 280 948 398Q600 372 252 398Q320 280 392 182Z" fill="url(#gl)"/>
-        <g clip-path="url(#ws)">
-          <path d="M430 420V312Q432 276 476 274H520Q560 276 562 312V420Z" fill="#161D21"/>
-          <path d="M640 420V312Q642 276 686 274H730Q770 276 772 312V420Z" fill="#161D21"/>
-          <rect x="456" y="236" width="82" height="50" rx="18" fill="#161D21"/>
-          <rect x="664" y="236" width="82" height="50" rx="18" fill="#161D21"/>
-          <path d="M640 400A74 60 0 0 1 788 400" fill="none" stroke="#0D1215" stroke-width="13"/>
-          <path d="M560 150L420 420H520L660 150Z" fill="#fff" opacity=".07"/>
-          <path d="M690 150L550 420H576L716 150Z" fill="#fff" opacity=".07"/>
-        </g>
-        <rect x="566" y="180" width="68" height="22" rx="9" fill="#0F1417"/>
-        <path d="M590 398Q470 380 400 392M900 396Q780 372 690 386" fill="none" stroke="#0F1417" stroke-width="6" stroke-linecap="round"/>
-        <path d="M222 410Q600 382 978 410Q930 470 906 500Q600 470 294 500Q270 470 222 410Z" fill="#fff" opacity=".5"/>
-        <path d="M160 488Q240 470 330 508Q322 548 262 550Q176 548 160 488Z" fill="#F9FBFA" stroke="#8E9894" stroke-width="4"/>
-        <path d="M1040 488Q960 470 870 508Q878 548 938 550Q1024 548 1040 488Z" fill="#F9FBFA" stroke="#8E9894" stroke-width="4"/>
-        <circle cx="246" cy="516" r="17" fill="#CBD6D2"/>
-        <circle cx="954" cy="516" r="17" fill="#CBD6D2"/>
-        <path d="M398 516H802L780 566H420Z" fill="#23292D"/>
-        <path d="M412 532H788M418 549H782" stroke="#59636A" stroke-width="4"/>
-        <rect x="512" y="582" width="176" height="40" rx="6" fill="#fff" stroke="#8E9894" stroke-width="2"/>
-        <text x="600" y="611" text-anchor="middle" font-size="27" font-weight="700" fill="#14161A" font-family="Arial,sans-serif">CAB-1234</text>
-        <g id="luggage">
-          <ellipse cx="2100" cy="668" rx="230" ry="20" fill="#8FA097"/>
-          <path d="M2035 262V150Q2035 128 2057 128H2143Q2165 128 2165 150V262" fill="none" stroke="#59636A" stroke-width="13"/>
-          <rect x="1965" y="640" width="46" height="30" rx="12" fill="#1D2125"/><rect x="2189" y="640" width="46" height="30" rx="12" fill="#1D2125"/>
-          <rect x="1930" y="250" width="340" height="400" rx="46" fill="url(#lug)"/>
-          <path d="M2002 262V638M2064 262V638M2136 262V638M2198 262V638" stroke="#0B2036" stroke-opacity=".34" stroke-width="7" stroke-linecap="round"/>
-          <path d="M1945 300Q1948 268 1984 265" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>
-          <rect x="2050" y="242" width="100" height="20" rx="10" fill="#0F2238"/>
-          <path d="M2100 258Q2128 292 2130 322" fill="none" stroke="#C99A4B" stroke-width="9" stroke-linecap="round"/>
-        </g>
-        <g id="laptop">
-          <ellipse cx="3600" cy="672" rx="430" ry="18" fill="#8FA097"/>
-          <path d="M3262 545L3234 668M3938 545L3966 668" stroke="#8B6A46" stroke-width="22" stroke-linecap="round"/>
-          <rect x="3180" y="516" width="840" height="36" rx="14" fill="#B78B5E"/><rect x="3180" y="516" width="840" height="11" rx="5" fill="#D2A878"/>
-          <rect x="3368" y="196" width="464" height="306" rx="24" fill="url(#lap)"/>
-          <path d="M3392 206H3808" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
-          <path d="M3328 500H3872L3858 514Q3852 518 3840 518H3360Q3348 518 3342 514Z" fill="#8E979C"/>
-          <path d="M3896 516V466Q3896 458 3904 458H3956Q3964 458 3964 466V492Q3964 516 3940 516Z" fill="#F3F1EC"/><path d="M3964 470Q3988 470 3988 484T3962 499" fill="none" stroke="#F3F1EC" stroke-width="9"/>
-        </g>
-        <g id="dog">
-          <ellipse cx="5100" cy="668" rx="230" ry="20" fill="#8FA097"/>
-          <path d="M5240 610Q5338 580 5318 486Q5312 462 5294 474Q5290 550 5218 566Z" fill="#B97A3E"/>
-          <path d="M5000 390Q4932 500 4946 620Q4948 660 4990 660H5210Q5252 660 5254 620Q5268 500 5200 390Z" fill="#D39A58"/>
-          <path d="M5046 420Q5020 560 5044 660H5156Q5180 560 5154 420Z" fill="#F4E3C8"/>
-          <path d="M4976 662Q4976 622 5016 622T5056 662ZM5144 662Q5144 622 5184 622T5224 662Z" fill="#F4E3C8"/>
-          <path d="M5008 176Q4934 170 4926 262Q4922 336 4968 344Q5000 338 5008 262Z" fill="#94592A"/><path d="M5192 176Q5266 170 5274 262Q5278 336 5232 344Q5200 338 5192 262Z" fill="#94592A"/>
-          <path d="M5100 148Q5214 148 5214 262Q5214 384 5100 384T4986 262Q4986 148 5100 148Z" fill="#D39A58"/>
-          <path d="M5100 152Q5128 206 5126 254Q5168 268 5162 318Q5152 376 5100 376T5038 318Q5032 268 5074 254Q5072 206 5100 152Z" fill="#F4E3C8"/>
-          <circle cx="5046" cy="244" r="15" fill="#1D2125"/><circle cx="5154" cy="244" r="15" fill="#1D2125"/><circle cx="5051" cy="239" r="5" fill="#fff"/><circle cx="5159" cy="239" r="5" fill="#fff"/>
-          <path d="M5074 282Q5100 268 5126 282Q5124 306 5100 310Q5076 306 5074 282Z" fill="#1D2125"/>
-          <path d="M5100 310V326M5070 326Q5086 344 5100 328Q5114 344 5130 326" fill="none" stroke="#1D2125" stroke-width="6" stroke-linecap="round"/>
-          <path d="M5016 384Q5100 432 5184 384L5190 408Q5100 460 5010 408Z" fill="#B42318"/><circle cx="5100" cy="438" r="11" fill="none" stroke="#C99A4B" stroke-width="6"/>
-        </g>
-        <g id="house">
-          <rect x="6130" y="60" width="940" height="592" fill="#F3EEE4"/><rect x="6130" y="60" width="940" height="26" fill="#D8CFBE"/>
-          <path d="M6090 60L6600 -150L7110 60Z" fill="#9B4F38"/><path d="M6090 60H7110V76H6090Z" fill="#7E3D2A"/>
-          <rect x="6236" y="186" width="250" height="466" rx="10" fill="#D8CFBE"/><rect x="6254" y="204" width="214" height="448" rx="6" fill="#0F5C46"/>
-          <path d="M6280 234H6442V400H6280ZM6280 432H6442V610H6280Z" fill="none" stroke="#0A4433" stroke-width="8"/><circle cx="6446" cy="428" r="11" fill="#E0B866"/>
-          <rect x="6750" y="196" width="230" height="210" rx="8" fill="#D8CFBE"/><rect x="6766" y="212" width="198" height="178" fill="url(#gl)"/><path d="M6865 212V390M6766 300H6964" stroke="#F3EEE4" stroke-width="9"/>
-          <path d="M6790 652Q6770 560 6800 520Q6830 480 6865 520Q6900 480 6930 520Q6960 560 6942 652Z" fill="#4E8A6D"/><path d="M6806 596H6926L6914 662H6818Z" fill="#B9704E"/>
-          <rect x="6200" y="646" width="322" height="26" rx="6" fill="#A8AFAA"/>
-        </g>
-        <g id="endless">
-          <ellipse cx="8200" cy="668" rx="420" ry="18" fill="#8FA097" opacity=".55"/>
-          <g transform="translate(7790 190)"><circle r="84" fill="#F6FAF7"/><circle cx="-18" cy="-16" r="24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A4B" stroke-width="13"/><path d="M0 2L40 42M24 26L38 12M36 38L48 26" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#C99A4B" stroke-width="12"/></g>
-          <g transform="translate(7730 440)"><circle r="100" fill="#F6FAF7"/><circle cx="-42" cy="20" r="28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#1D2125" stroke-width="7"/><circle cx="42" cy="20" r="28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#1D2125" stroke-width="7"/><path d="M-42 20L-20 -20H24L0 20H-42M0 20L-24 -32M-36 -32H-14M42 20L20 -36H36" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#B42318" stroke-width="7"/></g>
-          <g transform="translate(7960 585)"><circle r="66" fill="#F6FAF7"/><path d="M-16 -40H16V-26Q28 -18 28 -2V34Q28 42 20 42H-20Q-28 42 -28 34V-2Q-28 -18 -16 -26Z" fill="#3E6A98"/><rect x="-19" y="-48" width="38" height="13" rx="5" fill="#1E3A5F"/><rect x="-28" y="4" width="56" height="18" fill="#BCD7E6"/></g>
-          <g transform="translate(8610 190)"><circle r="84" fill="#F6FAF7"/><path d="M-50 -22Q-50 -30 -42 -30H-22L-14 -42H14L22 -30H42Q50 -30 50 -22V28Q50 36 42 36H-42Q-50 36 -50 28Z" fill="#2B2F36"/><circle cy="4" r="25" fill="#8E979C"/><circle cy="4" r="16" fill="#14161A"/><circle cx="-6" cy="-2" r="5" fill="#fff"/><rect x="28" y="-22" width="12" height="8" rx="3" fill="#F2C230"/></g>
-          <g transform="translate(8670 440)"><circle r="100" fill="#F6FAF7"/><path d="M-52 -14H52V48H-52Z" fill="#E6D8BD"/><path d="M-60 -48H60L52 -14H-52Z" fill="#B42318"/><path d="M-36 -48L-32 -14H-10L-12 -48ZM12 -48L10 -14H32L36 -48Z" fill="#fff"/><rect x="-40" y="0" width="34" height="48" fill="#0F5C46"/><rect x="6" y="2" width="36" height="28" fill="#50616A"/></g>
-          <g transform="translate(8440 585)"><circle r="66" fill="#F6FAF7"/><path d="M-40 4A40 40 0 0 1 40 4Q30 -6 20 4Q10 -6 0 4Q-10 -6 -20 4Q-30 -6 -40 4Z" fill="#6E1F2B"/><path d="M0 -36V-44M0 4V34Q0 44 10 44T20 34" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#2B2F36" stroke-width="6"/></g>
-        </g>
-        <g id="carcard"></g>
-      </svg>
-      <div class="buy" id="buy">
-        <h2><span id="lead">Your card, </span><span id="spot">on your car</span>.</h2>
-        <p id="more-note" hidden>Keys, bikes, cameras, even a shop door. If people may need to reach you about it, you can tag it.</p>
-        <p id="orderNote">Printed cards are coming soon. Until then, get your tag and print your QR yourself.</p>
-        <a class="btn dark" id="order" href="/signup" data-app-path="/signup"><span id="orderText">Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <section class="guard" id="safety">
+    <div class="wrap">
+      <div class="top"><h2 class="up">Safe from spam.</h2></div>
+      <div class="safe up" id="safe" data-live>
+        <button type="button" class="k-two" aria-pressed="false" data-why="After two alerts, they have to scan the tag again. Someone who walked away can't keep sending."><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="f d1" cx="18" cy="32" r="7"/><circle class="f d2" cx="36" cy="32" r="7"/><circle class="d3" cx="54" cy="32" r="7"/></svg><span>Two alerts per scan</span></button>
+        <button type="button" class="k-wait" aria-pressed="false" data-why="You choose 3, 5 or 10 minutes, so nobody can make your phone ring again and again."><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path class="hand" d="M32 32V17"/><path d="M32 32H41"/></svg><span>A wait in between</span></button>
+        <button type="button" class="k-day" aria-pressed="false" data-why="For each person, each tag and each owner. Even a group can't flood you."><svg viewBox="0 0 64 64" aria-hidden="true"><path class="b1" d="M16 52V38"/><path class="b2" d="M27 52V30"/><path class="b3" d="M38 52V22"/><path class="b4" d="M49 52V22"/><path class="r" d="M9 16H55"/></svg><span>Daily limits</span></button>
+        <button type="button" class="k-link" aria-pressed="false" data-why="Web links are taken out of every note, so no adverts or scams."><svg viewBox="0 0 64 64" aria-hidden="true"><path class="l1" d="M29 37L21 45A8.500 8.500 0 0 1 9 33L17 25A8.500 8.500 0 0 1 28 25"/><path class="l2" d="M35 27L43 19A8.500 8.500 0 0 1 55 31L47 39A8.500 8.500 0 0 1 36 39"/></svg><span>No links</span></button>
+        <button type="button" class="k-auto" aria-pressed="false" data-why="If many alerts go unanswered, your tag pauses itself."><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bell" d="M20 41V29A12 12 0 0 1 44 29V41L48 46H16ZM28 51A4.500 4.500 0 0 0 36 51"/><path class="bars" d="M25 20V44M39 20V44"/></svg><span>Automatic pause</span></button>
+        <button type="button" class="k-em" aria-pressed="false" data-why="They need a photo, and a phone number we check with a code."><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 21H19L23 14H41L45 21H55V49H9Z"/><circle cx="32" cy="34" r="8"/><g class="ok"><circle class="g" cx="50" cy="48" r="10"/><path class="w" d="M45 48L49 52L55 45"/></g></svg><span>Checked emergencies</span></button>
+        <button type="button" class="k-pause" aria-pressed="false" data-why="For 1, 8 or 24 hours, or until you turn it on again."><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="track" x="8" y="19" width="48" height="26" rx="13"/><circle class="knob" cx="43" cy="32" r="8"/></svg><span>Pause any time</span></button>
+        <button type="button" class="k-block" aria-pressed="false" data-why="One troublemaker is stopped. Everyone else can still reach you."><svg viewBox="0 0 64 64" aria-hidden="true"><g class=""><circle cx="32" cy="23" r="6"/><path d="M20 44A12 11 0 0 1 44 44"/></g><g class="no r"><circle cx="32" cy="32" r="24"/><path d="M15 15L49 49"/></g></svg><span>Block a person</span></button>
+        <button type="button" class="k-notes" aria-pressed="false" data-why="People only tap reasons, unless you allow short notes."><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14H54V44H30L20 53V44H10Z"/><path class="wr" d="M19 25H45M19 34H37"/></svg><span>No rude notes</span></button>
+        <button type="button" class="k-flag" aria-pressed="false" data-why="It blocks that person and tells the TagNote team. A false emergency blocks them on every tag."><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 55V11"/><path class="fl r" d="M17 13Q26 7 35 13T53 13V34Q44 40 35 34T17 34"/></svg><span>Report misuse</span></button>
+        <button type="button" class="k-eye" aria-pressed="false" data-why="People who scan never see your number, and we never sell your information."><svg viewBox="0 0 64 64" aria-hidden="true"><path class="lid" d="M7 32Q32 8 57 32Q32 56 7 32Z"/><circle class="pup" cx="32" cy="32" r="7"/><path class="sl r" d="M13 13L51 51"/></svg><span>Number never shown</span></button>
+        <button type="button" class="k-bin" aria-pressed="false" data-why="Alerts are deleted after 90 days. You can delete your account at any time."><svg viewBox="0 0 64 64" aria-hidden="true"><path class="cap" d="M14 20H50M26 20V13H38V20"/><path d="M18 20L21 53H43L46 20M28 29V44M36 29V44"/></svg><span>Old alerts deleted</span></button>
       </div>
+      <p class="why" id="why" aria-live="polite">Tap one to see how it helps you.</p>
+      <p class="why-link" id="privacy"><a href="privacy.html">Read the privacy note</a></p>
     </div>
   </section>
 
@@ -402,29 +360,36 @@
     <div class="wrap">
       <div class="top">
         <h2 class="up">The first 2 months are free.</h2>
-        <p class="up">No bank card needed to start. After that, pick a year or two.</p>
+        <p class="up">No bank card needed to start.</p>
       </div>
-      <div class="two">
-        <div class="sheet up">
-          <h3>Your plan</h3>
-          <dl>
-            <div><dt>1 year</dt><dd>Rs 900</dd></div>
-            <div><dt>2 years<small>You save Rs 300</small></dt><dd>Rs 1,500</dd></div>
-            <div><dt>Each extra tag<small>For one year</small></dt><dd>Rs 200</dd></div>
-          </dl>
-          <p>We remind you before your time ends. Nothing renews by itself.</p>
-        </div>
-        <div class="sheet up">
-          <h3>Printed card, if you want one</h3>
-          <dl>
-            <div><dt>One card<small>You pay once</small></dt><dd>Rs 1,500</dd></div>
-            <div><dt>Delivery in Colombo</dt><dd>Included</dd></div>
-            <div><dt>Print the QR yourself</dt><dd>Free</dd></div>
-          </dl>
-          <p>Ordering opens soon, in Colombo first.</p>
+      <div class="howmany up">
+        <span id="tagsLabel">How many tags?</span>
+        <div class="step" role="group" aria-labelledby="tagsLabel">
+          <button type="button" id="fewer" aria-label="One tag fewer" disabled>&minus;</button>
+          <output id="tags" aria-live="polite">1 tag</output>
+          <button type="button" id="more-tags" aria-label="One more tag">+</button>
         </div>
       </div>
-      <p class="after up">Changed your mind? Ask within 7 days of paying for your plan and you get all of it back. <a href="refunds.html">Refunds</a></p>
+      <div class="plans up">
+        <article class="plan">
+          <h3>1 year</h3>
+          <p class="price">Rs <b data-plan="800">800</b></p>
+          <p class="for">one payment for the whole year</p>
+          <ul><li>For <span data-tags>1 tag</span></li><li>Works out at <span data-about="800">about </span>Rs <span data-month="800">67</span> a month</li><li>Each extra tag adds Rs 100</li></ul>
+        </article>
+        <article class="plan best">
+          <span class="badge">Best value</span>
+          <h3>2 years</h3>
+          <p class="price">Rs <b data-plan="1200">1,200</b></p>
+          <p class="for">one payment for the whole 2 years</p>
+          <ul><li>For <span data-tags>1 tag</span></li><li>Works out at <span data-about="1200"></span>Rs <span data-month="1200">50</span> a month</li><li>Each extra tag adds Rs 100</li><li>You save Rs <span id="save">400</span></li></ul>
+        </article>
+      </div>
+      <p class="after up">Nothing renews by itself. Get all of your plan money back within 7 days of paying. <a href="refunds.html">Refunds</a></p>
+      <div class="printed up">
+        <p><b>Want a printed card?</b> Rs 1,500 once for each card, with delivery in Colombo. Ordering opens soon.</p>
+        <p><b>Print the QR yourself:</b> free.</p>
+      </div>
     </div>
   </section>
 
@@ -434,31 +399,23 @@
       <div>
         <details>
           <summary>Does anyone need an app?</summary>
-          <p>No. The person scanning uses their phone camera and a web page. You get an SMS and reply on a web page. If you like, you can add TagNote to your phone's home screen and get pop-up alerts too.</p>
-        </details>
-        <details>
-          <summary>What can I put a tag on?</summary>
-          <p>Your car, luggage, laptop, keys, gate, pet's collar, or anything else people may need to reach you about. The possibilities are endless: pick "Other", give the tag a name, and write your own reasons for people to tap.</p>
+          <p>No. They use their phone camera and a web page. You get an SMS and reply on a web page. Pop-up alerts are optional.</p>
         </details>
         <details>
           <summary>Can they see my phone number?</summary>
-          <p>No. They only see the name you gave your tag and your reply. If you need to talk, you can ask for their number, and they can share it if they wish. If you then call them, they will see your number like in any normal call.</p>
-        </details>
-        <details>
-          <summary>What if someone pranks me?</summary>
-          <p>You can ignore it, mute your tag for the day, block that person or report it. There is a limit on how many alerts one person can send. If several alerts go unanswered, your tag pauses itself.</p>
+          <p>No, only your tag's name and your reply. If you call them yourself, they see your number like in any normal call.</p>
         </details>
         <details>
           <summary>What happens if I don't renew?</summary>
-          <p>Everything keeps working for 14 more days. After that your tag still works, but alerts come only as pop-ups, not SMS. Emergency messages always go by SMS, even then. Renew whenever you like and SMS comes back.</p>
+          <p>Everything keeps working for 14 more days. After that, alerts come only as pop-ups, not SMS. Emergency messages always go by SMS.</p>
         </details>
         <details>
           <summary>How do I sign in?</summary>
-          <p>With your Sri Lankan mobile number and a 6-digit code we text you. There is no password. It works the same way if you're new.</p>
+          <p>With your Sri Lankan mobile number and a 6-digit code we text you. It works the same way if you're new.</p>
         </details>
         <details>
           <summary>What do you keep about me?</summary>
-          <p>Your phone number, your tags, your alerts and your replies. Alerts are deleted after 90 days, and you can delete your account at any time. The <a href="privacy.html">privacy note</a> has the full list.</p>
+          <p>Your phone number, your tags, your alerts and your replies. The <a href="privacy.html">privacy note</a> has the full list.</p>
         </details>
       </div>
     </div>
@@ -467,7 +424,7 @@
   <section class="end">
     <div class="glass">
       <h2 class="roll" aria-label="Put one on your car, bag, dog, luggage, laptop, keys or home."><span aria-hidden="true">Put one on your</span><span class="win" aria-hidden="true" id="roll"><i>car</i></span></h2>
-      <p>Or on anything else. The possibilities are endless.</p>
+      <p>Or on anything else.</p>
       <a class="btn light" href="/signup" data-app-path="/signup"><span>Get your tag</span><svg class="arr" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
@@ -491,11 +448,12 @@
   </div>
 </footer>
 
-<script src="js/config.js"></script>
 <script src="js/links.js"></script>
 <script src="js/card.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/demo.js"></script>
+<script src="js/film.js"></script>
+<script src="js/prices.js"></script>
 <script src="js/words.js"></script>
 <script src="js/scroll.js"></script>
 </body>
