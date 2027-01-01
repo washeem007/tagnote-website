@@ -27,6 +27,9 @@ Visitors design a card here with a live preview. It runs only in their browser. 
 ## The "Try it" demo
 `js/demo.js` only changes the two example phones. It sends nothing. Its reasons and replies must match the app's real ones for car, bag, pet and home tags.
 
+## The questions
+Questions stand in four groups. `js/questions.js` shows one at a time, and without it all are shown. Every answer must match what the app really does. "Until then TagNote is free" (Price) is true only until payments open. Change it on that day.
+
 ## Rules
 1. No backend, database, login, or calls to the app. Only links to it. The designer may remember a design in the visitor's own browser, nothing else.
 2. The app address lives in `js/config.js`, and in `_redirects`, which can't read it. Never write it anywhere else in the site. Links into the app use `data-app-path`, and `js/links.js` fills them in.

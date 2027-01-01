@@ -393,14 +393,19 @@ legend span,.lab span{font-weight:400;color:var(--soft)}
 .printed b{color:var(--ink)}
 @media(max-width:699px){.howmany{gap:12px;font-size:17px;white-space:nowrap}.step output{min-width:72px}.plans{grid-template-columns:1fr;gap:12px}.best{order:-1}.plan,.plan.best{padding:26px 24px}.plan:not(.best) .price b{font-size:44px}.plan ul{margin-top:16px;padding-top:14px}}
 .qs{padding:clamp(80px,13vh,140px) 0}
-.qs .wrap{display:grid;gap:30px 60px}
+.qs .wrap{max-width:800px}
+.qs h2{text-align:center}
+.qs .kindpick{margin:clamp(24px,4vh,36px) auto 14px;background:#EBE6DD;border-color:#EBE6DD;box-shadow:none}
+@media(max-width:480px){.qs .kindpick{width:100%;justify-content:space-between}.qs .kindpick button{padding:0 clamp(7px,2.9vw,15px);font-size:clamp(14px,4.1vw,16px);white-space:nowrap}}
+.qs section h3{margin:34px 0 4px;color:var(--green);font-size:20px}
+.picked section h3{display:none}
+@media(min-width:760px){.picked{min-height:520px}}
 .qs details{border-bottom:1px solid var(--line)}
 .qs summary{display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;font-size:20px;font-weight:600;line-height:1.3;padding:21px 0;letter-spacing:-.01em;list-style:none}
 .qs summary::-webkit-details-marker{display:none}
 .qs summary::after{content:"";width:10px;height:10px;margin:0 6px;border:solid var(--green);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .3s var(--ease);flex:none}
 .qs details[open] summary::after{transform:translateY(4px) rotate(225deg)}
 .qs details p{color:var(--soft);padding-bottom:24px;max-width:40em}
-@media(min-width:900px){.qs .wrap{grid-template-columns:4fr 7fr}}
 
 /* Last call */
 .end{padding:clamp(60px,10vh,110px) 20px;background:radial-gradient(46% 70% at 22% 20%,#2F9A78,transparent 74%),radial-gradient(40% 60% at 88% 92%,#D9A95A80,transparent 72%),var(--deep);color:#fff;text-align:center}

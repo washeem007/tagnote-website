@@ -396,27 +396,95 @@
   <section class="qs" id="questions">
     <div class="wrap">
       <h2 class="up">Questions</h2>
-      <div>
-        <details>
-          <summary>Does anyone need an app?</summary>
-          <p>No. They use their phone camera and a web page. You get an SMS and reply on a web page. Pop-up alerts are optional.</p>
-        </details>
-        <details>
-          <summary>Can they see my phone number?</summary>
-          <p>No, only your tag's name and your reply. If you call them yourself, they see your number like in any normal call.</p>
-        </details>
-        <details>
-          <summary>What happens if I don't renew?</summary>
-          <p>Everything keeps working for 14 more days. After that, alerts come only as pop-ups, not SMS. Emergency messages always go by SMS.</p>
-        </details>
-        <details>
-          <summary>How do I sign in?</summary>
-          <p>With your Sri Lankan mobile number and a 6-digit code we text you. It works the same way if you're new.</p>
-        </details>
-        <details>
-          <summary>What do you keep about me?</summary>
-          <p>Your phone number, your tags, your alerts and your replies. The <a href="privacy.html">privacy note</a> has the full list.</p>
-        </details>
+      <div id="groups">
+        <section data-group="Using it">
+          <h3>Using it</h3>
+          <details>
+            <summary>Does anyone need an app?</summary>
+            <p>No. They use their phone camera and a web page. You get an SMS and reply on a web page. Pop-up alerts are optional.</p>
+          </details>
+          <details>
+            <summary>How do I sign in?</summary>
+            <p>With your Sri Lankan mobile number and a 6-digit code we text you. It works the same way if you're new.</p>
+          </details>
+          <details>
+            <summary>How do I print my tag?</summary>
+            <p>Open your tag and tap “Print or save”. Printed cards are coming soon.</p>
+          </details>
+          <details>
+            <summary>Does it cost the person who scans anything?</summary>
+            <p>We charge them nothing. They only use a little mobile data.</p>
+          </details>
+          <details>
+            <summary>What if the person who scans has no internet?</summary>
+            <p>They need mobile data or Wi-Fi to send a message.</p>
+          </details>
+          <details>
+            <summary>Can my family share a tag?</summary>
+            <p>One person owns the tag. You can add up to three people who are told if you don't answer.</p>
+          </details>
+          <details>
+            <summary>Can I use a foreign number?</summary>
+            <p>Not yet. Owners need a Sri Lankan mobile number.</p>
+          </details>
+        </section>
+        <section data-group="Privacy">
+          <h3>Privacy</h3>
+          <details>
+            <summary>Can they see my phone number?</summary>
+            <p>No. If you call them yourself, they see it like in any normal call.</p>
+          </details>
+          <details>
+            <summary>What does a stranger see about me?</summary>
+            <p>The name you gave the tag, the reasons to tap, your reply and any message you wrote. A phone number shows only if you choose to add one when something is lost.</p>
+          </details>
+          <details>
+            <summary>Can someone take a photo of my QR and bother me?</summary>
+            <p>They can open the page, but they must wait between alerts and there are daily limits. You can block the person, report them or pause the tag. If many alerts go unanswered, the tag pauses itself.</p>
+          </details>
+          <details>
+            <summary>How do I know the SMS is really from TagNote?</summary>
+            <p>It comes from “TagNote”, and the link starts with app.tagnote.lk. We never ask for bank details by SMS.</p>
+          </details>
+          <details>
+            <summary>What do you keep about me?</summary>
+            <p>Your phone number, your tags, your alerts and your replies. The <a href="privacy.html">privacy note</a> has the full list.</p>
+          </details>
+        </section>
+        <section data-group="Price">
+          <h3>Price</h3>
+          <details>
+            <summary>When do my 2 free months start?</summary>
+            <p>When payments open. Until then TagNote is free, and we will tell you before anything starts.</p>
+          </details>
+          <details>
+            <summary>What happens after the 2 free months?</summary>
+            <p>You choose a plan. If you don't, SMS alerts stop after 14 more days and pop-ups keep working. Emergency SMS never stop. It is the same when a paid plan ends.</p>
+          </details>
+          <details>
+            <summary>Can I get my money back?</summary>
+            <p>Yes, all of your plan money, if you ask within 7 days of paying. See <a href="refunds.html">refunds</a>.</p>
+          </details>
+        </section>
+        <section data-group="Problems">
+          <h3>Problems</h3>
+          <details>
+            <summary>What if my phone is off?</summary>
+            <p>The SMS arrives when your phone is on and has signal. You can add a second person who is told if you don't answer.</p>
+          </details>
+          <details>
+            <summary>My sticker is torn. Do I need a new tag?</summary>
+            <p>No. Print the same QR again.</p>
+          </details>
+          <details>
+            <summary>I have a new number, or lost my phone.</summary>
+            <p>New number: change it in Account while you still have the old one. Lost phone: put the same number in a new phone and sign in.</p>
+          </details>
+          <details>
+            <summary>I sold my car. What about the tag?</summary>
+            <p>Add the new owner as a contact. When they agree, you can make them the owner. Or delete the tag.</p>
+          </details>
+        </section>
       </div>
     </div>
   </section>
@@ -454,6 +522,7 @@
 <script src="js/demo.js"></script>
 <script src="js/film.js"></script>
 <script src="js/prices.js"></script>
+<script src="js/questions.js"></script>
 <script src="js/words.js"></script>
 <script src="js/scroll.js"></script>
 </body>
