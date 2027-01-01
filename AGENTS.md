@@ -57,7 +57,7 @@ Questions stand in four groups. `js/questions.js` shows one at a time, and witho
 - The second contact and the family contact are optional, and the owner sets them up.
 - The website offers three card shapes (QR below, right, left). The round one was removed at washeem's request.
 - Real SMS works since 30 Dec 2026, so the website may be published. Prices are public since the payments build, as washeem set them: 2 months free, then Rs 800 for 1 year or Rs 1,200 for 2 years; each extra tag adds Rs 100 to the plan in total, not for each year; a printed card Rs 1,500 once, with delivery in Colombo. They must match `plans.py` in the app, and `js/prices.js` works out the totals. Always say it is one payment, so nobody reads it as a monthly price.
-- Nothing renews by itself. After the paid time there are 14 extra days, then only pop-ups; emergency SMS never stop. Payments go through PayHere.
+- Nothing renews by itself. After the paid time there are 14 extra days, then the whole tag stops until the owner pays (people who scan can't send a message); emergency help never stops. Say this clearly wherever a plan or a printed card is sold. Payments go through PayHere.
 - Owners sign in with a phone number and an SMS code, which works for 10 minutes. No password.
 - `js/signed-in.js` sends people who are signed in to the app from the front page to the app. It reads the cookie `tn_in`, which only the app sets. All other pages stay open for them, and `?stay=1` shows the front page.
 - Owners can pause a tag, pause alerts for 1, 8 or 24 hours, block a person and report misuse.
