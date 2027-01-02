@@ -22,7 +22,7 @@ The live files are the design. `design/prototype.html` is the first version, kep
 - Few words. One idea per section. Every phone number, plate and QR on the page is an example.
 
 ## The card designer
-Visitors design a card here with a live preview. It runs only in their browser. `ORDERS_OPEN` in `js/config.js` decides what the button under the car does: `false` shows "Get your tag", `true` shows "Order now" and opens the app at `/card` with the chosen design in the link. Do not set it to `true` until washeem says ordering is open. This website never saves orders and never makes a real QR.
+Visitors design a card here with a live preview. It runs only in their browser. `ORDERS_OPEN` in `js/config.js` decides what the button under the car does: `false` shows "Get your tag", `true` shows "Order now" and opens the app at `/card` with the chosen design in the link. Do not set it to `true` until washeem says ordering is open. The name for the back of the card never goes into the link or into storage. This website never saves orders and never makes a real QR.
 
 ## The "Try it" demo
 `js/demo.js` only changes the two example phones. It sends nothing. Its reasons and replies must match the app's real ones for car, bag, pet and home tags.
@@ -41,7 +41,7 @@ Questions stand in four groups. `js/questions.js` shows one at a time, and witho
 
 ## App pages to link to
 - `/signup`: get a tag, or sign in (same page for both). People who are already signed in go straight to their tags.
-- `/card?colour=<colour>&layout=<layout>&words=<words>&from=website`: order a card with the chosen design (only when `ORDERS_OPEN` is `true`)
+- `/card?colour=<colour>&layout=<vertical or horizontal>&kind=<kind of card>&from=website`: order a card with the chosen design (only when `ORDERS_OPEN` is `true`)
 
 ## Facts you can use
 - **Nobody needs an app, on either side. This is the main selling point.** The scanner uses the phone camera and a web page. The owner gets an SMS and uses a web page.

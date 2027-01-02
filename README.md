@@ -16,7 +16,8 @@ Plain HTML, CSS, and vanilla JavaScript. No framework, no build step, no externa
 - `js/signed-in.js`: opens the app for people who are signed in there (front page only; `/?stay=1` shows the page)
 - `js/film.js`: the short film on the first screen, drawn in code
 - `js/prices.js`: the price counter
-- `js/card.js`: draws the card
+- `js/tagcard.js`: draws both sides of the card. The same file as `static/js/tagcard.js` in the app: change it there, then copy it here
+- `js/card.js`: puts the card on the page
 - `js/designer.js`: the card designer
 - `js/demo.js`: the "Try it" demo
 - `js/words.js`: the changing word in the last line

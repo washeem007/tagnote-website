@@ -310,22 +310,25 @@
         <form id="form" data-tab="colour">
           <div class="tabs" id="tabs" role="group" aria-label="What to change">
             <button type="button" data-tab="colour" aria-pressed="true">Colour</button>
-            <button type="button" data-tab="layout" aria-pressed="false">Layout</button>
-            <button type="button" data-tab="words" aria-pressed="false">Words</button>
+            <button type="button" data-tab="layout" aria-pressed="false">Shape</button>
+            <button type="button" data-tab="back" aria-pressed="false">Back</button>
           </div>
           <fieldset class="part" data-part="colour">
-            <legend>Colour <span id="cname">Emerald</span></legend>
+            <legend>Colour <span id="cname">Green</span></legend>
             <div class="cols" id="cols"></div>
           </fieldset>
           <fieldset class="part" data-part="layout">
-            <legend>Where the QR goes</legend>
+            <legend>Shape</legend>
             <div class="lay" id="lay"></div>
           </fieldset>
-          <div class="part" data-part="words">
-          <label class="lab" for="text">Your text <span id="count"></span></label>
-          <input id="text" maxlength="20" autocomplete="off" aria-describedby="err">
-          <div class="ideas" id="ideas"><button type="button">Need me to move?</button><button type="button">Found this?</button><button type="button">Found me?</button><button type="button">Looking for us?</button></div>
-          <div id="err" aria-live="polite"></div>
+          <div class="part" data-part="back">
+            <div class="lab">The back</div>
+            <div class="kn">
+              <div><label for="kind">Kind of card</label><input type="text" id="kind" maxlength="40" autocomplete="off" aria-describedby="err"></div>
+              <div><label for="name">Name (optional)</label><input type="text" id="name" maxlength="40" autocomplete="off" aria-describedby="err"></div>
+            </div>
+            <div class="ideas" id="ideas"><button type="button">Vehicle</button><button type="button">Home</button><button type="button">Bag</button><button type="button">Pet</button></div>
+            <div id="err" aria-live="polite"></div>
           </div>
           <a class="btn full" id="order" href="/signup" data-app-path="/signup"><span id="orderText">Get your tag</span></a>
           <p class="order-note" id="orderNote">Printed cards are coming soon. For now, print your QR yourself.</p>
@@ -517,6 +520,7 @@
 </footer>
 
 <script src="js/links.js"></script>
+<script src="js/tagcard.js"></script>
 <script src="js/card.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/demo.js"></script>
