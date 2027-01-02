@@ -108,11 +108,11 @@
         if (name && kind) b += typed(kind, 50, first - n.size * (own ? 0.74 : 1.05) - 26, Math.min(40, room * 1000 / wide(kind)));
       }
     } else if (v) {
-      b = fixed('contact', 44, 138, 130) + fixed('me', 44, 250, 130) + qr(d.rows || DATA.sample, 54, 290, 432, ink) + fixed('scan', 52, 763, 25.5) +
-        mark(52, 790, 27, ink) + fixed('brand', 90, 812, 25) + fixed('site', 488, 812, 24, true);
+      b = fixed('contact', 50.5, 138, 125.5) + fixed('me', 50.5, 246, 125.5) + qr(d.rows || DATA.sample, 54, 290, 432, ink) + fixed('scan', 53.5, 763, 25.9) +
+        mark(53, 790, 27, ink) + fixed('brand', 91, 812, 25) + fixed('site', 486, 812, 24, true);
     } else {
-      b = fixed('contact', 41, 128, 100) + fixed('me', 41, 216, 100) + qr(d.rows || DATA.sample, 420, 68, 404, ink) + fixed('scan1', 46, 290, 28) + fixed('scan2', 46, 326, 28) +
-        mark(46, 440, 34, ink) + fixed('brand', 92, 460, 26) + fixed('site', 92, 488, 23);
+      b = fixed('contact', 42, 139.5, 100) + fixed('me', 42, 227.5, 100) + qr(d.rows || DATA.sample, 420, 68, 404, ink) + fixed('scan1', 46, 302, 28) + fixed('scan2', 46, 338, 28) +
+        mark(45, 426.6, 47, ink) + fixed('brand', 104, 446, 26) + fixed('site', 104, 472, 23);
     }
     var label = back ? 'Back of the card' + [d.kind, d.name].map(function (t) { return (t || '').trim() ? ', ' + t.trim() : ''; }).join('') : 'Contact me, ' + c.name + ' card with a QR code';
     var round = o.square || m ? '' : '<clipPath id="' + id + 'c"><rect width="' + W + '" height="' + H + '" rx="32"/></clipPath>';
